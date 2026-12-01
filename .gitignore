@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# PyInstaller build outputs (upload .exe to GitHub Releases instead)
+build/
+dist/
+*.spec
+
+# Local machine settings
+config.json
+.DS_Store
+Thumbs.db

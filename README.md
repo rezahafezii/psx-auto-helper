@@ -36,6 +36,8 @@ Traditional **PSX Download Helper** forces you to manually switch folders or har
 - **🔀 1-Click Free Mode (PC Internet Bypass):** Temporarily bypass local drives to let the console download a few damaged megabytes from PC internet, then switch straight back to HDD speed with one click.
 - **📴 Offline Mode:** Skip remote size checks for 0ms local LAN transfers when internet is unavailable or slow.
 - **💚 Drive Health & Storage Monitor:** View real-time SMART health status, wear/error alerts, and Total / Used / Free capacity for every connected PC drive inside the **Drives** tab (zero background disk wakeups).
+- **📦 Smart PS5 & PS4 Update Manager (Updates Tab):** Connect an external HDD with fresh updates to automatically compare against your archive — safely overwrites newer **PS5 (`PPSA`)** versions part-by-part with atomic `.psx_tmp` + size verification (with your explicit approval), and guides **PS4 (`CUSA`)** updates through a strict 2-step confirmation (delete old update files while keeping Base Game files 100% protected → transfer new update).
+- **⏱️ Auto-Shutdown Timer (Timer Tab):** Automatically shut down or sleep your PC once PS4/PS5 data transfers finish and a configurable idle grace period expires (so it never powers off between `.pkg` parts), with live countdown and instant Cancel.
 - **🌐 8-Language Instant Switcher:** Switch the entire UI on the fly between **English, فارسی (Persian), العربية (Arabic), Türkçe, Русский, 中文, Español, and Français** with automatic RTL/LTR support.
 - **🖥️ Native Standalone Window:** Runs as a clean Windows desktop app (`pywebview` + WebView2) with 60fps dynamic PS5 luminous light waves — no browser tabs, no console window.
 

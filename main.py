@@ -13,6 +13,8 @@ from config import get_available_windows_drives, get_local_ips, load_config, sav
 from disk_health import DiskHealthMonitor
 from proxy_server import TransferTracker, start_proxy_server
 from scanner import DataScanner
+from shutdown_timer import AutoShutdownManager
+from update_manager import UpdateManager
 from web_ui import start_web_ui
 
 
@@ -118,6 +120,14 @@ def main():
     scanner = DataScanner()
     tracker = TransferTracker(verify_remote_size=cfg.get("verify_remote_size", True))
     disk_monitor = DiskHealthMonitor(cache_ttl=300.0)
+    shutdown_mgr = AutoShutdownManager(tracker=tracker)
+
+    def _on_update_target_changed(target_root: str):
+        if target_root:
+            scanner.scan_single_root(target_root)
+        disk_monitor.refresh_async(force=True)
+
+    update_mgr = UpdateManager(on_target_changed=_on_update_target_changed)
 
     # Start proxy first so port conflicts are reported immediately
     try:
@@ -139,7 +149,16 @@ def main():
         sys.exit(1)
 
     try:
-        ui_srv = start_web_ui(cfg["ui_host"], cfg["ui_port"], scanner, tracker, cfg, disk_monitor=disk_monitor)
+        ui_srv = start_web_ui(
+            cfg["ui_host"],
+            cfg["ui_port"],
+            scanner,
+            tracker,
+            cfg,
+            disk_monitor=disk_monitor,
+            shutdown_mgr=shutdown_mgr,
+            update_mgr=update_mgr,
+        )
     except OSError as e:
         proxy_srv.shutdown()
         show_error_box(
@@ -168,6 +187,7 @@ def main():
     try:
         _launch_standalone_window(ui_url)
     finally:
+        shutdown_mgr.stop()
         scanner.stop_drive_watcher()
         proxy_srv.shutdown()
         ui_srv.shutdown()

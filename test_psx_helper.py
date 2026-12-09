@@ -1,12 +1,26 @@
 import json
 import os
 import tempfile
+import time
 import urllib.request
 
 from disk_health import DiskHealthMonitor
 from proxy_server import TransferTracker, start_proxy_server
 from scanner import DataScanner
+from shutdown_timer import AutoShutdownManager
+from update_manager import UpdateManager
 from web_ui import start_web_ui
+
+
+def _post_json(url: str, payload: dict) -> dict:
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        return json.loads(resp.read().decode("utf-8"))
 
 
 def run_tests():
@@ -50,7 +64,18 @@ def run_tests():
         }
         disk_monitor = DiskHealthMonitor(cache_ttl=60.0)
         disk_monitor.refresh_sync()
-        ui_srv = start_web_ui("127.0.0.1", 18081, scanner, tracker, cfg, disk_monitor=disk_monitor)
+        shutdown_mgr = AutoShutdownManager(tracker=tracker, dry_run=True)
+        update_mgr = UpdateManager(on_target_changed=lambda r: scanner.scan_single_root(r))
+        ui_srv = start_web_ui(
+            "127.0.0.1",
+            18081,
+            scanner,
+            tracker,
+            cfg,
+            disk_monitor=disk_monitor,
+            shutdown_mgr=shutdown_mgr,
+            update_mgr=update_mgr,
+        )
 
         try:
             proxy_handler = urllib.request.ProxyHandler({"http": "http://127.0.0.1:18080"})
@@ -127,8 +152,138 @@ def run_tests():
             assert scanner.find_exact("UP0001-CUSA99999_00-NEWGAME-V0100_0.pkg") is None
             assert scanner.find_exact("UP9000-PPSA01494_00-GAME-A0100-V0102_0.pkg") is not None
 
+            # 7. Test Auto-Shutdown Timer (dry_run=True — safe, never shuts down test machine)
+            t_res = _post_json("http://127.0.0.1:18081/api/timer/config", {
+                "enabled": True, "mode": "after_transfer", "action": "shutdown", "idle_minutes": 1
+            })
+            assert t_res["ok"] is True
+            assert t_res["shutdown"]["enabled"] is True
+            # Since a transfer just happened seconds ago, it enters countdown (or waiting if stale)
+            assert t_res["shutdown"]["state"] in ("countdown", "waiting", "transferring")
+            # Simulate active transfer -> state must move to transferring
+            tracker.start_transfer("test-tid", "test.pkg", "x", 1000, "PS5", "UP")
+            shutdown_mgr._tick()
+            assert shutdown_mgr.get_status()["state"] == "transferring"
+            # Finish transfer -> state moves to countdown
+            tracker.finish_transfer("test-tid")
+            shutdown_mgr._tick()
+            assert shutdown_mgr.get_status()["state"] == "countdown"
+            # Force countdown deadline into past -> dry_run triggers cleanly
+            shutdown_mgr.countdown_end_ts = time.time() - 1
+            shutdown_mgr._tick()
+            assert shutdown_mgr.get_status()["state"] == "triggered"
+            assert shutdown_mgr.triggered_count == 1
+            # Cancel timer via API
+            c_res = _post_json("http://127.0.0.1:18081/api/timer/cancel", {})
+            assert c_res["shutdown"]["enabled"] is False
+            assert c_res["shutdown"]["state"] == "off"
+            print("[TEST] Auto-Shutdown Timer lifecycle OK (dry_run)")
+
+            # 8. Test Smart Update Manager (PS5 PPSA Safe Overwrite + PS4 CUSA 2-Step Protected Flow)
+            src_hdd = os.path.join(tmp, "Source_USB")
+            dst_arch = os.path.join(tmp, "Archive_F")
+            ps5_dst_dir = os.path.join(dst_arch, "PS5", "SpiderMan2")
+            ps4_dst_dir = os.path.join(dst_arch, "PS4", "GOW")
+            ps5_src_dir = os.path.join(src_hdd, "PS5_New")
+            ps4_src_dir = os.path.join(src_hdd, "PS4_New")
+            for d in (ps5_dst_dir, ps4_dst_dir, ps5_src_dir, ps4_src_dir):
+                os.makedirs(d, exist_ok=True)
+
+            # Old PS5 on archive (A0100-V0100) vs New PS5 on source USB (A0105-V0100)
+            ps5_old_pkg = os.path.join(ps5_dst_dir, "UP9000-PPSA03016_00-MARVELSPIDERMAN2-A0100-V0100_0.pkg")
+            ps5_old_json = os.path.join(ps5_dst_dir, "UP9000-PPSA03016_00-MARVELSPIDERMAN2-A0100-V0100.json")
+            ps5_new_pkg = os.path.join(ps5_src_dir, "UP9000-PPSA03016_00-MARVELSPIDERMAN2-A0105-V0100_0.pkg")
+            ps5_new_json = os.path.join(ps5_src_dir, "UP9000-PPSA03016_00-MARVELSPIDERMAN2-A0105-V0100.json")
+            ps5_new_data = b"PS5_NEW_UPDATE_A0105_DATA_" * 1024
+            with open(ps5_old_pkg, "wb") as f:
+                f.write(b"OLD_PS5_DATA")
+            with open(ps5_old_json, "wb") as f:
+                f.write(b'{"v":100}')
+            with open(ps5_new_pkg, "wb") as f:
+                f.write(ps5_new_data)
+            with open(ps5_new_json, "wb") as f:
+                f.write(b'{"v":105}')
+
+            # PS4 Archive: Base Game (MUST STAY PROTECTED) + Old Update (A0102) vs Source USB New Update (A0108)
+            ps4_base_pkg = os.path.join(ps4_dst_dir, "EP9000-CUSA07412_00-00000000GODOFWAR_0.pkg")
+            ps4_old_upd = os.path.join(ps4_dst_dir, "EP9000-CUSA07412_00-00000000GODOFWAR-A0102-V0100_0.pkg")
+            ps4_old_dp = os.path.join(ps4_dst_dir, "EP9000-CUSA07412_00-00000000GODOFWAR-A0102-V0100-DP.pkg")
+            ps4_new_upd = os.path.join(ps4_src_dir, "EP9000-CUSA07412_00-00000000GODOFWAR-A0108-V0100_0.pkg")
+            ps4_new_data = b"PS4_NEW_UPDATE_A0108_DATA_" * 1024
+            with open(ps4_base_pkg, "wb") as f:
+                f.write(b"PROTECTED_BASE_GAME_BYTES")
+            with open(ps4_old_upd, "wb") as f:
+                f.write(b"OLD_PS4_UPDATE")
+            with open(ps4_old_dp, "wb") as f:
+                f.write(b"OLD_PS4_DP")
+            with open(ps4_new_upd, "wb") as f:
+                f.write(ps4_new_data)
+
+            # Scan & Compare via HTTP API
+            scan_res = _post_json("http://127.0.0.1:18081/api/updates/scan", {
+                "source_path": src_hdd,
+                "target_paths": [dst_arch],
+            })
+            assert scan_res["ok"] is True, f"Update scan failed: {scan_res}"
+            items = scan_res["status"]["items"]
+            ps5_items = [i for i in items if i["platform"] == "PS5"]
+            ps4_items = [i for i in items if i["platform"] == "PS4"]
+            assert len(ps5_items) == 1 and ps5_items[0]["new_version"] == "A0105-V0100"
+            assert len(ps4_items) == 1 and ps4_items[0]["status"] == "ps4_needs_delete_confirm"
+            assert ps4_items[0]["base_files_protected"] == 1
+            assert len(ps4_items[0]["old_files"]) == 2
+
+            # Approve PS5 Safe Atomic Overwrite
+            ps5_id = ps5_items[0]["id"]
+            ap_res = _post_json("http://127.0.0.1:18081/api/updates/ps5/apply", {"item_id": ps5_id})
+            assert ap_res["ok"] is True
+            for _ in range(50):
+                st = update_mgr.get_status()
+                if not st["job"]["active"]:
+                    break
+                time.sleep(0.05)
+            assert update_mgr.get_status()["job"]["phase"] == "done"
+            dest_new_ps5_pkg = os.path.join(ps5_dst_dir, os.path.basename(ps5_new_pkg))
+            assert os.path.exists(dest_new_ps5_pkg)
+            with open(dest_new_ps5_pkg, "rb") as f:
+                assert f.read() == ps5_new_data, "PS5 copied bytes mismatch!"
+            assert not os.path.exists(ps5_old_pkg), "Old PS5 pkg should be removed after verified copy!"
+            assert not os.path.exists(ps5_old_json), "Old PS5 json should be removed after verified copy!"
+            assert os.path.exists(ps5_new_pkg), "Source USB PS5 file must stay untouched!"
+            assert not any(fn.endswith(".psx_tmp") for fn in os.listdir(ps5_dst_dir))
+            print("[TEST] PS5 PPSA safe atomic overwrite OK")
+
+            # PS4 Step 2 BEFORE Step 1 must be rejected!
+            ps4_id = ps4_items[0]["id"]
+            bad_res = _post_json("http://127.0.0.1:18081/api/updates/ps4/transfer", {"item_id": ps4_id})
+            assert bad_res["ok"] is False, "PS4 transfer must be blocked until old update deletion is confirmed!"
+
+            # PS4 Step 1: Confirm Delete Old Updates ONLY
+            del_res = _post_json("http://127.0.0.1:18081/api/updates/ps4/delete", {"item_id": ps4_id})
+            assert del_res["ok"] is True and del_res["deleted_count"] == 2
+            assert not os.path.exists(ps4_old_upd) and not os.path.exists(ps4_old_dp)
+            assert os.path.exists(ps4_base_pkg), "CRITICAL: PS4 Base Game file MUST NEVER be deleted!"
+
+            # PS4 Step 2: Confirm Transfer New Update
+            tr_res = _post_json("http://127.0.0.1:18081/api/updates/ps4/transfer", {"item_id": ps4_id})
+            assert tr_res["ok"] is True
+            for _ in range(50):
+                st = update_mgr.get_status()
+                if not st["job"]["active"]:
+                    break
+                time.sleep(0.05)
+            assert update_mgr.get_status()["job"]["phase"] == "done"
+            dest_new_ps4 = os.path.join(ps4_dst_dir, os.path.basename(ps4_new_upd))
+            assert os.path.exists(dest_new_ps4)
+            with open(dest_new_ps4, "rb") as f:
+                assert f.read() == ps4_new_data, "PS4 copied bytes mismatch!"
+            assert os.path.exists(ps4_base_pkg), "PS4 Base Game still 100% intact!"
+            assert os.path.exists(ps4_new_upd), "Source USB PS4 file still untouched!"
+            print("[TEST] PS4 CUSA 2-step delete+transfer with Base Game protection OK")
+
             print("ALL TESTS PASSED!")
         finally:
+            shutdown_mgr.stop()
             proxy_srv.shutdown()
             ui_srv.shutdown()
 

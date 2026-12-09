@@ -35,9 +35,33 @@ class TransferTracker:
         # Runtime mode toggles (no restart needed)
         self.bypass_local: bool = False
         self.offline_mode: bool = not verify_remote_size
+        # Activity timestamps for Auto-Shutdown Timer
+        self.last_activity_at: float = 0.0
+        self._active_remote_data: int = 0
+
+    def note_remote_data_start(self):
+        with self._lock:
+            self._active_remote_data += 1
+            self.last_activity_at = time.time()
+
+    def note_remote_data_tick(self):
+        with self._lock:
+            self.last_activity_at = time.time()
+
+    def note_remote_data_end(self):
+        with self._lock:
+            self._active_remote_data = max(0, self._active_remote_data - 1)
+            self.last_activity_at = time.time()
+
+    def get_activity_info(self):
+        """Return (active_data_transfers_count, last_activity_timestamp)."""
+        with self._lock:
+            return len(self.active_transfers) + self._active_remote_data, self.last_activity_at
 
     def start_transfer(self, tid: str, filename: str, path: str, total_bytes: int, platform: str, region: str):
+        now = time.time()
         with self._lock:
+            self.last_activity_at = now
             self.active_transfers[tid] = {
                 "id": tid,
                 "filename": filename,
@@ -48,14 +72,15 @@ class TransferTracker:
                 "sent_bytes": 0,
                 "speed_mbps": 0.0,
                 "percent": 0.0,
-                "started_at": time.time(),
-                "last_tick": time.time(),
+                "started_at": now,
+                "last_tick": now,
                 "last_bytes": 0,
             }
 
     def update_transfer(self, tid: str, added_bytes: int):
         now = time.time()
         with self._lock:
+            self.last_activity_at = now
             t = self.active_transfers.get(tid)
             if not t:
                 return
@@ -70,11 +95,13 @@ class TransferTracker:
                 t["percent"] = min(100.0, round((t["sent_bytes"] / t["total_bytes"]) * 100.0, 1))
 
     def finish_transfer(self, tid: str):
+        now = time.time()
         with self._lock:
+            self.last_activity_at = now
             t = self.active_transfers.pop(tid, None)
             if t:
                 t["percent"] = 100.0
-                t["finished_at"] = time.time()
+                t["finished_at"] = now
                 self.recent_transfers.insert(0, t)
                 self.recent_transfers = self.recent_transfers[:15]
 
@@ -246,7 +273,7 @@ class PSXProxyHandler(http.server.BaseHTTPRequestHandler):
                     url=url, filename=filename, status="bypass",
                     is_data=True, platform=platform, region=region,
                 )
-                self._forward_http(url, method=method)
+                self._forward_http(url, method=method, is_data=True)
                 return
 
             entry = self.scanner.find_exact(filename)
@@ -274,7 +301,7 @@ class PSXProxyHandler(http.server.BaseHTTPRequestHandler):
                             is_data=True, platform=entry.platform, region=entry.region, local_path=entry.path,
                         )
                         # Forward to internet instead of serving a corrupted file
-                        self._forward_http(url, method=method)
+                        self._forward_http(url, method=method, is_data=True)
                         return
 
                 self.tracker.record_log(
@@ -317,7 +344,7 @@ class PSXProxyHandler(http.server.BaseHTTPRequestHandler):
         else:
             self.tracker.record_log(url=url, filename=filename, status="online", is_data=False)
 
-        self._forward_http(url, method=method)
+        self._forward_http(url, method=method, is_data=filename.lower().endswith(SUPPORTED_EXTS))
 
     def _serve_local_file(self, entry, head_only: bool = False):
         file_size = os.path.getsize(entry.path)
@@ -369,8 +396,11 @@ class PSXProxyHandler(http.server.BaseHTTPRequestHandler):
         finally:
             self.tracker.finish_transfer(tid)
 
-    def _forward_http(self, url: str, method: str = "GET"):
+    def _forward_http(self, url: str, method: str = "GET", is_data: bool = False):
         head_only = (method == "HEAD")
+        track_remote = bool(is_data and not head_only and self.tracker)
+        if track_remote:
+            self.tracker.note_remote_data_start()
         try:
             fwd_headers = {
                 k: v for k, v in self.headers.items()
@@ -395,11 +425,16 @@ class PSXProxyHandler(http.server.BaseHTTPRequestHandler):
                         if not chunk:
                             break
                         self.wfile.write(chunk)
+                        if track_remote:
+                            self.tracker.note_remote_data_tick()
         except Exception as e:
             try:
                 self.send_error(502, f"Upstream error: {e}")
             except OSError:
                 pass
+        finally:
+            if track_remote:
+                self.tracker.note_remote_data_end()
 
     def do_CONNECT(self):
         """Tunnel HTTPS traffic transparently so PSN/console connectivity works normally."""

@@ -121,7 +121,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 5px;
     width: 100%;
   }
 
@@ -134,12 +134,12 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
-    padding: 10px 4px;
+    gap: 4px;
+    padding: 7px 4px;
     cursor: pointer;
     transition: color 0.2s ease, transform 0.15s ease;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 500;
   }
   .nav-btn:hover { color: #dbeafe; }
@@ -853,6 +853,233 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     z-index: 99;
     direction: rtl;
   }
+
+  /* Updates & Timer Tabs */
+  .upd-toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .upd-box {
+    background: rgba(7, 15, 34, 0.58);
+    border: 1px solid rgba(118, 204, 255, 0.18);
+    border-radius: 13px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .upd-box label.field-lbl {
+    font-size: 12px;
+    color: #b7d2ff;
+    font-weight: 600;
+  }
+  .upd-select, .upd-input {
+    width: 100%;
+    background: rgba(5, 11, 24, 0.78);
+    border: 1px solid rgba(118, 204, 255, 0.26);
+    border-radius: 9px;
+    padding: 8px 11px;
+    color: #fff;
+    font-family: Consolas, monospace;
+    font-size: 12.5px;
+    direction: ltr;
+    outline: none;
+    user-select: text;
+  }
+  .upd-select:focus, .upd-input:focus { border-color: var(--cyan); }
+  .target-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .target-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(118, 204, 255, 0.25);
+    background: rgba(12, 28, 58, 0.6);
+    color: #d9ecff;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .target-chip.selected {
+    border-color: var(--cyan);
+    background: rgba(0, 122, 255, 0.28);
+    color: #fff;
+  }
+  .target-chip.disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .upd-card {
+    background: rgba(7, 15, 34, 0.64);
+    border: 1px solid rgba(118, 204, 255, 0.22);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .upd-card.ps5 { border-top: 2.5px solid #22d3ee; }
+  .upd-card.ps4 { border-top: 2.5px solid #60a5fa; }
+  .upd-card.done { border-color: rgba(34, 229, 139, 0.45); }
+  .upd-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .upd-file-box {
+    background: rgba(4, 10, 22, 0.6);
+    border: 1px solid rgba(118, 204, 255, 0.12);
+    border-radius: 10px;
+    padding: 8px 10px;
+    max-height: 150px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .upd-file-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11.5px;
+    color: #cfe3ff;
+  }
+  .upd-job-banner {
+    background: rgba(0, 88, 195, 0.24);
+    border: 1px solid rgba(25, 211, 255, 0.48);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Timer Tab */
+  .timer-hero {
+    background: rgba(7, 15, 34, 0.66);
+    border: 1px solid rgba(118, 204, 255, 0.24);
+    border-radius: 15px;
+    padding: 18px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .timer-hero.armed {
+    border-color: rgba(25, 211, 255, 0.55);
+    box-shadow: 0 0 24px rgba(0, 140, 255, 0.16);
+  }
+  .timer-hero.counting {
+    border-color: rgba(255, 184, 48, 0.65);
+    background: rgba(45, 28, 8, 0.36);
+  }
+  .timer-clock {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #5ee2ff;
+    direction: ltr;
+  }
+  .timer-hero.counting .timer-clock { color: var(--amber); }
+  .timer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .pill-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .choice-pill {
+    padding: 6px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(118, 204, 255, 0.24);
+    background: rgba(12, 26, 54, 0.6);
+    color: #cfe3ff;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .choice-pill:hover { border-color: var(--cyan); color: #fff; }
+  .choice-pill.active {
+    background: linear-gradient(135deg, rgba(0, 128, 255, 0.55), rgba(25, 211, 255, 0.35));
+    border-color: var(--cyan);
+    color: #fff;
+    font-weight: 600;
+  }
+  .timer-tip {
+    background: rgba(7, 15, 34, 0.5);
+    border: 1px solid rgba(118, 204, 255, 0.15);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* Frosted Glass Confirmation Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 18, 0.74);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(11, 23, 48, 0.94);
+    border: 1px solid rgba(118, 204, 255, 0.42);
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .modal-desc {
+    font-size: 13px;
+    color: #c7dbf7;
+    line-height: 1.65;
+  }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 4px;
+  }
+  @media (max-width: 780px) {
+    .upd-toolbar, .timer-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -885,6 +1112,16 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       <button class="nav-btn" id="nav-drives" onclick="switchTab('drives')">
         <svg viewBox="0 0 24 24"><path d="M4 13l2-8h12l2 8"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7.5" cy="16.5" r="0.8" fill="currentColor"/></svg>
         <span id="lblNavDrives">Drives</span>
+      </button>
+      <button class="nav-btn" id="nav-updates" onclick="switchTab('updates')">
+        <span class="nav-dot" id="updateDot" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan);"></span>
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        <span id="lblNavUpdates">Updates</span>
+      </button>
+      <button class="nav-btn" id="nav-timer" onclick="switchTab('timer')">
+        <span class="nav-dot" id="timerDot"></span>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
+        <span id="lblNavTimer">Timer</span>
       </button>
     </nav>
 
@@ -1034,7 +1271,152 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
           </div>
         </div>
       </section>
+
+      <!-- TAB 5: SMART UPDATE MANAGER (PS5 PPSA & PS4 CUSA) -->
+      <section class="tab-view" id="view-updates">
+        <div class="glass-card panel" id="panelUpdates">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title" id="lblUpdTitle">مدیریت و انتقال هوشمند آپدیت (PS5 / PS4)</div>
+              <div class="muted" id="lblUpdSub" style="margin-top:3px;">هارد جدید وصل‌شده را انتخاب کن تا آپدیت‌های جدیدتر PPSA و CUSA را تشخیص دهد و با اجازه تو و بدون خرابی فایل منتقل کند</div>
+            </div>
+            <button class="btn-primary" id="btnUpdScan" onclick="runUpdateScan()">اسکن و مقایسه آپدیت‌ها</button>
+          </div>
+
+          <div class="upd-toolbar" id="updToolbar">
+            <div class="upd-box">
+              <label class="field-lbl" id="lblUpdSource">هارد یا پوشه مبدأ (آپدیت‌های جدید — Read-Only):</label>
+              <select class="upd-select" id="updSourceSelect" onchange="onUpdSourceChange()"></select>
+              <input class="upd-input" id="updSourceCustom" oninput="onUpdSourceChange()" placeholder="یا مسیر دلخواه مثلاً G:\Updates" />
+            </div>
+            <div class="upd-box">
+              <label class="field-lbl" id="lblUpdTargets">هاردهای آرشیو مقصد (سیستم):</label>
+              <div class="target-chips" id="updTargetChips"></div>
+              <div class="muted" id="lblUpdTargetHint" style="font-size:11px;">فایل‌های PS5 پارت‌به‌پارت ایمن جایگزین می‌شوند؛ فایل بیس PS4 دست‌نخورده می‌ماند.</div>
+            </div>
+          </div>
+
+          <div class="upd-job-banner" id="updJobBanner">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="pill-tag t-info" id="updJobPlat">PS5</span>
+                <strong id="updJobTitle" class="mono" style="color:#fff;">PPSA00000</strong>
+                <span class="muted" id="updJobPhase">در حال کپی ایمن...</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="mono" id="updJobSpeed" style="color:#5ee2ff;font-weight:700;">0 MB/s</span>
+                <span class="mono" id="updJobPct" style="color:#fff;font-weight:700;">0%</span>
+                <button class="btn-danger" id="btnUpdCancelJob" onclick="cancelUpdateJob()">لغو انتقال</button>
+              </div>
+            </div>
+            <div class="progress-track" style="height:8px;"><div class="progress-fill" id="updJobBar" style="width:0%"></div></div>
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#b7d2ff;flex-wrap:wrap;">
+              <span class="mono" id="updJobFile" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:520px;"></span>
+              <span id="updJobBytes"></span>
+            </div>
+          </div>
+
+          <div id="updSummaryRow" style="display:none;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;"></div>
+          <div class="list-stack" id="updItemsList">
+            <div class="muted" id="lblUpdEmpty">هارد مبدأ را انتخاب کن و روی «اسکن و مقایسه آپدیت‌ها» بزن.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: AUTO-SHUTDOWN TIMER -->
+      <section class="tab-view" id="view-timer">
+        <div class="glass-card panel" id="panelTimer">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title" id="lblTimerTitle">تایمر خاموشی خودکار کامپیوتر</div>
+              <div class="muted" id="lblTimerSub" style="margin-top:3px;">بعد از تمام شدن انتقال دیتای PS5 / PS4 و گذشت زمان اطمینان، کامپیوتر را خودکار خاموش یا Sleep می‌کند</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span id="lblTimerToggleText" style="font-size:12.5px;font-weight:600;color:var(--muted);">غیرفعال</span>
+              <button class="ps-switch" id="timerEnableSwitch" type="button" onclick="toggleTimerEnabled()"><span class="knob"></span></button>
+            </div>
+          </div>
+
+          <div class="timer-hero" id="timerHeroBox">
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="pill-tag t-cnt" id="timerStateBadge">غیرفعال</span>
+                <span class="muted" id="timerModeSummary"></span>
+              </div>
+              <div id="timerStateDesc" style="font-size:13px;color:#d6e7ff;">تایمر خاموش است. برای فعال‌سازی سوییچ بالا را روشن کن.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="timer-clock" id="timerClock">03:00</div>
+              <button class="btn-danger" id="btnTimerCancel" style="display:none;padding:9px 15px;font-size:13px;font-weight:600;" onclick="cancelShutdownTimer()">لغو فوری خاموشی</button>
+            </div>
+          </div>
+
+          <div class="timer-grid" id="timerGrid">
+            <div class="upd-box">
+              <label class="field-lbl" id="lblTimerMode">شرط اجرا (حالت تایمر):</label>
+              <div class="pill-choices">
+                <button type="button" class="choice-pill active" id="btnModeAfterTransfer" onclick="setTimerSetting({mode:'after_transfer'})">پس از اتمام انتقال دیتای PS4 / PS5</button>
+                <button type="button" class="choice-pill" id="btnModeCountdown" onclick="setTimerSetting({mode:'countdown'})">شمارش معکوس دستی</button>
+              </div>
+            </div>
+
+            <div class="upd-box">
+              <label class="field-lbl" id="lblTimerAction">عملیات در پایان تایمر:</label>
+              <div class="pill-choices">
+                <button type="button" class="choice-pill active" id="btnActionShutdown" onclick="setTimerSetting({action:'shutdown'})">خاموش کردن کامپیوتر (Shutdown)</button>
+                <button type="button" class="choice-pill" id="btnActionSleep" onclick="setTimerSetting({action:'sleep'})">حالت خواب (Sleep)</button>
+              </div>
+            </div>
+
+            <div class="upd-box" id="boxIdleDelay" style="grid-column: 1 / -1;">
+              <label class="field-lbl" id="lblTimerGrace">زمان اطمینان پس از اتمام آخرین پارت (تا بین پارت‌ها وسط کار خاموش نشود):</label>
+              <div class="pill-choices" id="gracePills">
+                <button type="button" class="choice-pill" data-min="1" onclick="setTimerSetting({idle_minutes:1})">1m</button>
+                <button type="button" class="choice-pill" data-min="2" onclick="setTimerSetting({idle_minutes:2})">2m</button>
+                <button type="button" class="choice-pill active" data-min="3" onclick="setTimerSetting({idle_minutes:3})">3m</button>
+                <button type="button" class="choice-pill" data-min="5" onclick="setTimerSetting({idle_minutes:5})">5m</button>
+                <button type="button" class="choice-pill" data-min="10" onclick="setTimerSetting({idle_minutes:10})">10m</button>
+                <button type="button" class="choice-pill" data-min="15" onclick="setTimerSetting({idle_minutes:15})">15m</button>
+                <button type="button" class="choice-pill" data-min="30" onclick="setTimerSetting({idle_minutes:30})">30m</button>
+              </div>
+            </div>
+
+            <div class="upd-box" id="boxCountdownDelay" style="grid-column: 1 / -1; display:none;">
+              <label class="field-lbl" id="lblTimerCountdown">مدت زمان شمارش معکوس دستی:</label>
+              <div class="pill-choices" id="countdownPills">
+                <button type="button" class="choice-pill" data-cmin="15" onclick="setTimerSetting({countdown_minutes:15})">15m</button>
+                <button type="button" class="choice-pill" data-cmin="30" onclick="setTimerSetting({countdown_minutes:30})">30m</button>
+                <button type="button" class="choice-pill active" data-cmin="60" onclick="setTimerSetting({countdown_minutes:60})">60m</button>
+                <button type="button" class="choice-pill" data-cmin="90" onclick="setTimerSetting({countdown_minutes:90})">90m</button>
+                <button type="button" class="choice-pill" data-cmin="120" onclick="setTimerSetting({countdown_minutes:120})">2h</button>
+                <button type="button" class="choice-pill" data-cmin="180" onclick="setTimerSetting({countdown_minutes:180})">3h</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="timer-tip" id="lblTimerConsoleTip">
+            💡 نکته درباره کنسول PS5 / PS4: سونی به برنامه‌های کامپیوتر اجازه خاموش کردن کنسول از شبکه را نمی‌دهد. برای خاموشی خودکار خود کنسول پس از پایان دانلود، در تنظیمات کنسول بخش Power Saving (Rest Mode) زمان بیکاری را روی ۲۰ دقیقه بگذارید.
+          </div>
+        </div>
+      </section>
     </main>
+  </div>
+</div>
+
+<!-- Confirmation Modal for Safe Update Delete / Transfer -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal-box" id="confirmModalBox">
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <div class="upd-file-box" id="modalFiles" style="max-height:190px;"></div>
+    <label id="modalDeleteFirstWrap" style="display:none;align-items:center;gap:8px;font-size:12.5px;color:var(--amber);cursor:pointer;">
+      <input type="checkbox" id="modalDeleteFirstChk" />
+      <span id="modalDeleteFirstLbl"></span>
+    </label>
+    <div class="modal-actions">
+      <button type="button" class="btn-outline" id="btnModalCancel" onclick="closeConfirmModal()">انصراف</button>
+      <button type="button" class="btn-primary" id="btnModalOk" onclick="confirmModalExecute()">تأیید و اجرا</button>
+    </div>
   </div>
 </div>
 
@@ -1551,6 +1933,446 @@ const I18N = {
   }
 };
 
+const I18N_EXTRA = {
+  fa: {
+    navUpdates: "آپدیت", navTimer: "تایمر",
+    updTitle: "مدیریت و انتقال هوشمند آپدیت (PS5 / PS4)",
+    updSub: "هارد جدید وصل‌شده را انتخاب کن تا آپدیت‌های جدیدتر PPSA و CUSA را تشخیص دهد و با اجازه تو و بدون خرابی فایل منتقل کند",
+    updScanBtn: "اسکن و مقایسه آپدیت‌ها", updScanning: "در حال مقایسه...",
+    updSourceLbl: "هارد یا پوشه مبدأ (آپدیت‌های جدید — Read-Only):",
+    updSourcePh: "یا مسیر دلخواه مثلاً G:\\Updates",
+    updTargetsLbl: "هاردهای آرشیو مقصد (سیستم):",
+    updTargetHint: "فایل‌های PS5 پارت‌به‌پارت ایمن جایگزین می‌شوند؛ فایل بیس PS4 دست‌نخورده می‌ماند.",
+    updEmpty: "هارد مبدأ را انتخاب کن و روی «اسکن و مقایسه آپدیت‌ها» بزن.",
+    updNoMatches: "آپدیت جدیدتری برای بازی‌های موجود در آرشیو پیدا نشد (یا همه بازی‌ها به‌روز هستند).",
+    updCancelJob: "لغو انتقال",
+    updSummaryPs5: (n) => `${n} آپدیت PS5 آماده`,
+    updSummaryPs4: (n) => `${n} آپدیت PS4 آماده`,
+    updSummaryUpToDate: (n) => `${n} بازی به‌روز`,
+    updSummaryUnmatched: (n) => `${n} مورد خارج از آرشیو`,
+    updDestFolder: "پوشه مقصد:", updFreeSpace: "فضای آزاد:",
+    updNewFiles: "فایل‌های آپدیت جدید (مبدأ):", updOldFiles: "فایل‌های قدیمی در مقصد:",
+    updBaseProtected: (n) => `🔒 ${n} فایل بیس بازی محفوظ می‌ماند`,
+    updLowSpaceWarn: "⚠️ فضای خالی مقصد کمتر از یک پارت کامل است (حالت حذف قبل از کپی در پنجره تأیید موجود است)",
+    updBtnPs5Apply: "تأیید و جایگزینی ایمن PS5",
+    updBtnPs4Del: (n) => `مرحله ۱: تأیید و حذف آپدیت قدیمی (${n} فایل)`,
+    updBtnPs4Copy: (n) => `مرحله ۲: تأیید و انتقال آپدیت جدید (${n} فایل)`,
+    updStep1Done: "آپدیت قدیمی پاک شد ✓ — آماده مرحله ۲",
+    updDoneBadge: "با موفقیت منتقل و جایگزین شد ✓",
+    updPhaseCopy: "در حال کپی ایمن...", updPhaseVerify: "در حال تأیید سلامت حجم...", updPhaseDel: "در حال حذف نسخه قدیمی...",
+    modalCancel: "انصراف", modalConfirm: "تأیید و اجرا", modalDeleteBtn: "بله، پاک کن", modalCopyBtn: "بله، منتقل کن",
+    modalPs5Title: "تأیید جایگزینی ایمن آپدیت PS5",
+    modalPs5Desc: (it) => `آپدیت جدید ${it.title_id} (${it.old_version} → ${it.new_version}) به صورت پارت‌به‌پارت (کپی موقت + تأیید حجم سالم) به پوشه مقصد منتقل و جایگزین نسخه قدیمی می‌شود. فایل هارد مبدأ اصلاً تغییر نمی‌کند.`,
+    modalDeleteFirstLbl: "فضای هارد مقصد کم است: اول فایل‌های قدیمی همین بازی را پاک کن و بعد جدیدها را کپی کن",
+    modalPs4DelTitle: "مرحله ۱: تأیید حذف فایل‌های آپدیت قدیمی PS4",
+    modalPs4DelDesc: (it) => `فقط فایل‌های آپدیت قدیمی زیر برای ${it.title_id} پاک می‌شوند (فایل‌های بیس بازی اصلاً دست نمی‌خورند). آیا اجازه حذف این فایل‌ها را می‌دهی؟`,
+    modalPs4CopyTitle: "مرحله ۲: تأیید انتقال آپدیت جدید PS4",
+    modalPs4CopyDesc: (it) => `آپدیت جدید ${it.title_id} (${it.new_version}) به صورت ایمن (با تأیید سلامت حجم) به پوشه بازی منتقل می‌شود. ادامه می‌دهی؟`,
+    toastUpdScanDone: "مقایسه آپدیت‌ها انجام شد",
+    toastUpdPs5Started: "انتقال ایمن PS5 شروع شد",
+    toastUpdPs4Deleted: "آپدیت قدیمی PS4 پاک شد — حالا برای انتقال جدید تأیید بده",
+    toastUpdPs4Started: "انتقال ایمن آپدیت جدید PS4 شروع شد",
+    toastUpdCancelled: "درخواست لغو انتقال ارسال شد",
+    timerTitle: "تایمر خاموشی خودکار کامپیوتر",
+    timerSub: "بعد از تمام شدن انتقال دیتای PS5 / PS4 و گذشت زمان اطمینان، کامپیوتر را خودکار خاموش یا Sleep می‌کند",
+    timerOn: "فعال", timerOff: "غیرفعال",
+    timerCancelBtn: "لغو فوری خاموشی",
+    timerModeLbl: "شرط اجرا (حالت تایمر):",
+    timerModeAfter: "پس از اتمام انتقال دیتای PS4 / PS5",
+    timerModeCountdown: "شمارش معکوس دستی",
+    timerActionLbl: "عملیات در پایان تایمر:",
+    timerActionShutdown: "خاموش کردن کامپیوتر (Shutdown)",
+    timerActionSleep: "حالت خواب (Sleep)",
+    timerGraceLbl: "زمان اطمینان پس از اتمام آخرین پارت (تا بین پارت‌ها وسط کار خاموش نشود):",
+    timerCountdownLbl: "مدت زمان شمارش معکوس دستی:",
+    timerStateOff: "غیرفعال",
+    timerStateWaiting: "در انتظار شروع انتقال PS4 / PS5...",
+    timerStateTransferring: "در حال انتقال دیتا (تایمر آماده)",
+    timerStateCountdown: "شمارش معکوس خاموشی فعال است!",
+    timerStateTriggered: "دستور خاموشی صادر شد (۱۵ ثانیه فرصت لغو)",
+    timerDescOff: "تایمر خاموش است. برای فعال‌سازی سوییچ بالا را روشن کن.",
+    timerDescWaiting: "تایمر آماده است؛ به محض شروع و اتمام انتقال دیتای کنسول، شمارش معکوس آغاز می‌شود.",
+    timerDescTransferring: "انتقال دیتای کنسول در جریان است — کامپیوتر تا پایان کامل انتقال + زمان اطمینان روشن می‌ماند.",
+    timerDescCountdown: (act) => `انتقال تمام شد! اگر درخواست جدیدی از کنسول نیاید، پس از پایان شمارش معکوس کامپیوتر ${act} می‌شود.`,
+    timerDescTriggered: "دستور خاموشی به ویندوز ارسال شد. با دکمه لغو می‌توانی فوری متوقفش کنی.",
+    timerWordShutdown: "خاموش", timerWordSleep: "وارد حالت Sleep",
+    timerConsoleTip: "💡 نکته درباره کنسول PS5 / PS4: سونی به برنامه‌های کامپیوتر اجازه خاموش کردن کنسول از شبکه را نمی‌دهد. برای خاموشی خودکار خود کنسول پس از پایان دانلود، در تنظیمات کنسول بخش Power Saving (Rest Mode) زمان بیکاری را روی ۲۰ دقیقه بگذارید.",
+    toastTimerOn: "تایمر خاموشی خودکار فعال شد",
+    toastTimerOff: "تایمر خاموشی لغو و غیرفعال شد"
+  },
+  en: {
+    navUpdates: "Updates", navTimer: "Timer",
+    updTitle: "Smart Update Manager (PS5 / PS4)",
+    updSub: "Select your newly connected HDD to detect newer PPSA & CUSA updates and transfer them safely with your permission",
+    updScanBtn: "Scan & Compare Updates", updScanning: "Comparing...",
+    updSourceLbl: "Source Drive / Folder (New Updates — Read-Only):",
+    updSourcePh: "Or custom path e.g. G:\\Updates",
+    updTargetsLbl: "Destination Archive Drives (PC):",
+    updTargetHint: "PS5 files replace safely part-by-part; PS4 Base Game files are strictly protected.",
+    updEmpty: "Select a source drive and click \"Scan & Compare Updates\".",
+    updNoMatches: "No newer updates found for games in your archive (everything is already up to date).",
+    updCancelJob: "Cancel Transfer",
+    updSummaryPs5: (n) => `${n} PS5 Ready`,
+    updSummaryPs4: (n) => `${n} PS4 Ready`,
+    updSummaryUpToDate: (n) => `${n} Up to Date`,
+    updSummaryUnmatched: (n) => `${n} Not in Archive`,
+    updDestFolder: "Destination:", updFreeSpace: "Free Space:",
+    updNewFiles: "New Update Files (Source):", updOldFiles: "Old Files in Destination:",
+    updBaseProtected: (n) => `🔒 ${n} Base Game file(s) protected`,
+    updLowSpaceWarn: "⚠️ Low destination free space for atomic copy (delete-old-first option available in confirm dialog)",
+    updBtnPs5Apply: "Approve & Safe Overwrite PS5",
+    updBtnPs4Del: (n) => `Step 1: Confirm & Delete Old Update (${n} files)`,
+    updBtnPs4Copy: (n) => `Step 2: Confirm & Transfer New Update (${n} files)`,
+    updStep1Done: "Old update deleted ✓ — Ready for Step 2",
+    updDoneBadge: "Transferred & Updated Successfully ✓",
+    updPhaseCopy: "Copying safely...", updPhaseVerify: "Verifying file integrity...", updPhaseDel: "Removing old version...",
+    modalCancel: "Cancel", modalConfirm: "Confirm", modalDeleteBtn: "Yes, Delete Old", modalCopyBtn: "Yes, Transfer Now",
+    modalPs5Title: "Confirm Safe PS5 Update Overwrite",
+    modalPs5Desc: (it) => `New PS5 update ${it.title_id} (${it.old_version} → ${it.new_version}) will be copied safely part-by-part (.psx_tmp + size verification) and replace the old version. Source HDD stays untouched.`,
+    modalDeleteFirstLbl: "Low disk space: delete old files of this game first, then copy the new ones",
+    modalPs4DelTitle: "Step 1: Confirm Deleting Old PS4 Update",
+    modalPs4DelDesc: (it) => `Only the old PS4 update files below for ${it.title_id} will be deleted (Base Game files are NEVER touched). Allow deletion?`,
+    modalPs4CopyTitle: "Step 2: Confirm Transferring New PS4 Update",
+    modalPs4CopyDesc: (it) => `New PS4 update ${it.title_id} (${it.new_version}) will be safely copied with integrity check to the game folder. Proceed?`,
+    toastUpdScanDone: "Update comparison complete",
+    toastUpdPs5Started: "Safe PS5 update transfer started",
+    toastUpdPs4Deleted: "Old PS4 update deleted — now confirm Step 2 to transfer",
+    toastUpdPs4Started: "Safe PS4 update transfer started",
+    toastUpdCancelled: "Cancellation requested",
+    timerTitle: "Auto-Shutdown Timer",
+    timerSub: "Automatically shut down or sleep this PC once PS5 / PS4 data transfers finish and the idle grace period expires",
+    timerOn: "Enabled", timerOff: "Disabled",
+    timerCancelBtn: "Cancel Shutdown",
+    timerModeLbl: "Trigger Mode:",
+    timerModeAfter: "After PS4 / PS5 Transfer Finishes",
+    timerModeCountdown: "Manual Countdown",
+    timerActionLbl: "Power Action:",
+    timerActionShutdown: "Shut Down PC",
+    timerActionSleep: "Sleep PC",
+    timerGraceLbl: "Idle Grace Delay after last part finishes (prevents shutting down between .pkg parts):",
+    timerCountdownLbl: "Manual Countdown Duration:",
+    timerStateOff: "Disabled",
+    timerStateWaiting: "Waiting for PS4 / PS5 Transfer...",
+    timerStateTransferring: "Transfer Active (Armed)",
+    timerStateCountdown: "Shutdown Countdown Active!",
+    timerStateTriggered: "Shutdown Issued (15s to cancel)",
+    timerDescOff: "Timer is off. Turn on the switch above to arm auto-shutdown.",
+    timerDescWaiting: "Armed — countdown will begin automatically once console data transfer starts and completes.",
+    timerDescTransferring: "Console data transfer in progress — PC stays awake until transfer completes + grace delay.",
+    timerDescCountdown: (act) => `Transfer finished! Unless new console requests arrive, PC will ${act} when countdown hits zero.`,
+    timerDescTriggered: "Windows shutdown command sent. Click Cancel immediately to abort.",
+    timerWordShutdown: "shut down", timerWordSleep: "go to sleep",
+    timerConsoleTip: "💡 Note about PS5 / PS4 console power: Sony does not allow PC apps to power off stock consoles over LAN. To auto-sleep the console too, enable Power Saving / Rest Mode idle timer (e.g. 20 min) in your PS5/PS4 Settings.",
+    toastTimerOn: "Auto-shutdown timer armed",
+    toastTimerOff: "Auto-shutdown timer cancelled"
+  },
+  ar: {
+    navUpdates: "التحديثات", navTimer: "المؤقت",
+    updTitle: "مدير التحديثات الذكي (PS5 / PS4)",
+    updSub: "اختر القرص الخارجي الجديد لاكتشاف تحديثات PPSA و CUSA الأحدث ونقلها بأمان بعد موافقتك",
+    updScanBtn: "فحص ومقارنة التحديثات", updScanning: "جارٍ المقارنة...",
+    updSourceLbl: "قرص المصدر (التحديثات الجديدة — قراءة فقط):",
+    updSourcePh: "أو مسار مخصص مثل G:\\Updates",
+    updTargetsLbl: "أقراص الأرشيف الوجهة (الكمبيوتر):",
+    updTargetHint: "يتم استبدال ملفات PS5 بأمان جزءاً بجزء؛ ملفات اللعبة الأساسية لـ PS4 محمية تماماً.",
+    updEmpty: "اختر قرص المصدر واضغط «فحص ومقارنة التحديثات».",
+    updNoMatches: "لم يتم العثور على تحديثات أحدث للألعاب الموجودة في الأرشيف.",
+    updCancelJob: "إلغاء النقل",
+    updSummaryPs5: (n) => `${n} تحديث PS5 جاهز`, updSummaryPs4: (n) => `${n} تحديث PS4 جاهز`,
+    updSummaryUpToDate: (n) => `${n} محدّثة`, updSummaryUnmatched: (n) => `${n} خارج الأرشيف`,
+    updDestFolder: "المجلد الوجهة:", updFreeSpace: "المساحة الحرة:",
+    updNewFiles: "ملفات التحديث الجديد:", updOldFiles: "الملفات القديمة في الوجهة:",
+    updBaseProtected: (n) => `🔒 ${n} ملفات أساسية محمية`,
+    updLowSpaceWarn: "⚠️ المساحة الحرة منخفضة (يمكنك تفعيل الحذف أولاً في نافذة التأكيد)",
+    updBtnPs5Apply: "موافقة واستبدال آمن لـ PS5",
+    updBtnPs4Del: (n) => `الخطوة 1: تأكيد وحذف التحديث القديم (${n} ملف)`,
+    updBtnPs4Copy: (n) => `الخطوة 2: تأكيد ونقل التحديث الجديد (${n} ملف)`,
+    updStep1Done: "تم حذف التحديث القديم ✓ — جاهز للخطوة 2", updDoneBadge: "تم النقل والتحديث بنجاح ✓",
+    updPhaseCopy: "جارٍ النسخ بأمان...", updPhaseVerify: "التحقق من سلامة الملف...", updPhaseDel: "حذف النسخة القديمة...",
+    modalCancel: "إلغاء", modalConfirm: "تأكيد", modalDeleteBtn: "نعم، احذف القديم", modalCopyBtn: "نعم، انقل الآن",
+    modalPs5Title: "تأكيد استبدال تحديث PS5 بأمان",
+    modalPs5Desc: (it) => `سيتم نسخ تحديث ${it.title_id} (${it.old_version} → ${it.new_version}) بأمان والتحقق من الحجم قبل استبدال القديم.`,
+    modalDeleteFirstLbl: "المساحة منخفضة: احذف الملفات القديمة لهذه اللعبة أولاً ثم انسخ الجديدة",
+    modalPs4DelTitle: "الخطوة 1: تأكيد حذف تحديث PS4 القديم",
+    modalPs4DelDesc: (it) => `سيتم حذف ملفات التحديث القديمة فقط للعبة ${it.title_id} دون لمس ملفات اللعبة الأساسية. هل توافق؟`,
+    modalPs4CopyTitle: "الخطوة 2: تأكيد نقل تحديث PS4 الجديد",
+    modalPs4CopyDesc: (it) => `سيتم نقل التحديث الجديد ${it.title_id} (${it.new_version}) بأمان إلى مجلد اللعبة. متابعة؟`,
+    toastUpdScanDone: "اكتملت مقارنة التحديثات", toastUpdPs5Started: "بدأ نقل تحديث PS5 الآمن",
+    toastUpdPs4Deleted: "تم حذف تحديث PS4 القديم — أكد الخطوة 2 للنقل", toastUpdPs4Started: "بدأ نقل تحديث PS4 الجديد",
+    toastUpdCancelled: "تم طلب الإلغاء",
+    timerTitle: "مؤقت إيقاف التشغيل التلقائي",
+    timerSub: "إيقاف تشغيل الكمبيوتر تلقائياً بعد انتهاء نقل بيانات PS5 / PS4 وانتهاء مهلة الأمان",
+    timerOn: "مفعّل", timerOff: "معطّل", timerCancelBtn: "إلغاء الإيقاف فوراً",
+    timerModeLbl: "وضع التشغيل:", timerModeAfter: "بعد انتهاء نقل بيانات PS4 / PS5", timerModeCountdown: "عد تنازلي يدوي",
+    timerActionLbl: "الإجراء:", timerActionShutdown: "إيقاف تشغيل الكمبيوتر", timerActionSleep: "وضع السكون (Sleep)",
+    timerGraceLbl: "مهلة الأمان بعد آخر ملف (لمنع الإيقاف بين أجزاء pkg):", timerCountdownLbl: "مدة العد التنازلي اليدوي:",
+    timerStateOff: "معطّل", timerStateWaiting: "بانتظار بدء النقل...", timerStateTransferring: "النقل نشط (المؤقت جاهز)",
+    timerStateCountdown: "العد التنازلي للإيقاف نشط!", timerStateTriggered: "تم إرسال أمر الإيقاف (15 ثانية للإلغاء)",
+    timerDescOff: "المؤقت متوقف. فعّل المفتاح أعلاه لتشغيله.",
+    timerDescWaiting: "المؤقت جاهز؛ سيبدأ العد التنازلي تلقائياً بعد انتهاء نقل اللعبة.",
+    timerDescTransferring: "جارٍ نقل البيانات — سيبقى الكمبيوتر يعمل حتى الانتهاء الكامل.",
+    timerDescCountdown: (act) => `انتهى النقل! سيتم ${act} عند انتهاء العد التنازلي ما لم تصل طلبات جديدة.`,
+    timerDescTriggered: "تم إرسال أمر إيقاف التشغيل إلى ويندوز. اضغط إلغاء فوراً لإيقافه.",
+    timerWordShutdown: "إيقاف التشغيل", timerWordSleep: "الدخول في السكون",
+    timerConsoleTip: "💡 ملاحظة حول جهاز PS5 / PS4: سوني لا تسمح بإيقاف الجهاز من الكمبيوتر عبر الشبكة. فعّل خيار Power Saving / Rest Mode في إعدادات الجهاز لإيقافه تلقائياً بعد التحميل.",
+    toastTimerOn: "تم تفعيل مؤقت الإيقاف التلقائي", toastTimerOff: "تم إلغاء مؤقت الإيقاف"
+  },
+  tr: {
+    navUpdates: "Güncelleme", navTimer: "Zamanlayıcı",
+    updTitle: "Akıllı Güncelleme Yöneticisi (PS5 / PS4)",
+    updSub: "Yeni taktığınız diski seçin; yeni PPSA ve CUSA güncellemelerini bulup onayınızla güvenle aktarsın",
+    updScanBtn: "Tara ve Karşılaştır", updScanning: "Karşılaştırılıyor...",
+    updSourceLbl: "Kaynak Disk / Klasör (Yeni Güncellemeler — Salt Okunur):",
+    updSourcePh: "Veya özel yol örn. G:\\Updates",
+    updTargetsLbl: "Hedef Arşiv Diskleri (PC):",
+    updTargetHint: "PS5 dosyaları parça parça güvenle değiştirilir; PS4 ana oyun dosyaları tamamen korunur.",
+    updEmpty: "Kaynak diski seçip «Tara ve Karşılaştır» düğmesine tıklayın.",
+    updNoMatches: "Arşivdeki oyunlar için daha yeni güncelleme bulunamadı.",
+    updCancelJob: "Aktarımı İptal Et",
+    updSummaryPs5: (n) => `${n} PS5 Hazır`, updSummaryPs4: (n) => `${n} PS4 Hazır`,
+    updSummaryUpToDate: (n) => `${n} Güncel`, updSummaryUnmatched: (n) => `${n} Arşivde Yok`,
+    updDestFolder: "Hedef:", updFreeSpace: "Boş Alan:",
+    updNewFiles: "Yeni Güncelleme Dosyaları:", updOldFiles: "Hedefteki Eski Dosyalar:",
+    updBaseProtected: (n) => `🔒 ${n} Ana Oyun dosyası korunuyor`,
+    updLowSpaceWarn: "⚠️ Hedef diskte alan az (onay penceresinde önce eskiyi sil seçeneği mevcut)",
+    updBtnPs5Apply: "Onayla ve Güvenle Üzerine Yaz (PS5)",
+    updBtnPs4Del: (n) => `Adım 1: Eski Güncellemeyi Sil (${n} dosya)`,
+    updBtnPs4Copy: (n) => `Adım 2: Yeni Güncellemeyi Aktar (${n} dosya)`,
+    updStep1Done: "Eski güncelleme silindi ✓ — Adım 2 hazır", updDoneBadge: "Başarıyla Güncellendi ✓",
+    updPhaseCopy: "Güvenle kopyalanıyor...", updPhaseVerify: "Boyut doğrulanıyor...", updPhaseDel: "Eski sürüm siliniyor...",
+    modalCancel: "İptal", modalConfirm: "Onayla", modalDeleteBtn: "Evet, Eskiyi Sil", modalCopyBtn: "Evet, Aktar",
+    modalPs5Title: "Güvenli PS5 Güncelleme Onayı",
+    modalPs5Desc: (it) => `${it.title_id} (${it.old_version} → ${it.new_version}) güvenli geçici kopyalama ve doğrulama ile eski sürümün yerine yazılacak.`,
+    modalDeleteFirstLbl: "Alan az: önce bu oyunun eski dosyalarını sil, sonra yenilerini kopyala",
+    modalPs4DelTitle: "Adım 1: Eski PS4 Güncellemesini Silme Onayı",
+    modalPs4DelDesc: (it) => `${it.title_id} için yalnızca aşağıdaki eski güncelleme dosyaları silinecek (Ana oyun dosyalarına dokunulmaz). Onaylıyor musunuz?`,
+    modalPs4CopyTitle: "Adım 2: Yeni PS4 Güncellemesini Aktarma Onayı",
+    modalPs4CopyDesc: (it) => `${it.title_id} (${it.new_version}) güncellemesi oyun klasörüne güvenle aktarılacak. Devam edilsin mi?`,
+    toastUpdScanDone: "Karşılaştırma tamamlandı", toastUpdPs5Started: "PS5 güvenli aktarımı başladı",
+    toastUpdPs4Deleted: "Eski PS4 güncellemesi silindi — Adım 2'yi onaylayın", toastUpdPs4Started: "PS4 güncelleme aktarımı başladı",
+    toastUpdCancelled: "İptal istendi",
+    timerTitle: "Otomatik Kapatma Zamanlayıcısı",
+    timerSub: "PS5 / PS4 veri aktarımı bitip bekleme süresi dolduğunda bilgisayarı otomatik kapatır veya uyutur",
+    timerOn: "Aktif", timerOff: "Kapalı", timerCancelBtn: "Kapatmayı İptal Et",
+    timerModeLbl: "Çalışma Modu:", timerModeAfter: "PS4 / PS5 Aktarımı Bittikten Sonra", timerModeCountdown: "Manuel Geri Sayım",
+    timerActionLbl: "İşlem:", timerActionShutdown: "Bilgisayarı Kapat", timerActionSleep: "Uyku Modu (Sleep)",
+    timerGraceLbl: "Son parçadan sonra güvenlik bekleme süresi (parçalar arası erken kapanmayı önler):", timerCountdownLbl: "Manuel Süre:",
+    timerStateOff: "Kapalı", timerStateWaiting: "Aktarım bekleniyor...", timerStateTransferring: "Aktarım sürüyor (Hazır)",
+    timerStateCountdown: "Kapatma geri sayımı aktif!", timerStateTriggered: "Kapatma komutu verildi (15 sn)",
+    timerDescOff: "Zamanlayıcı kapalı. Başlatmak için yukarıdaki anahtarı açın.",
+    timerDescWaiting: "Hazır — konsol aktarımı başlayıp bittiğinde geri sayım otomatik başlar.",
+    timerDescTransferring: "Aktarım devam ediyor — bitene kadar PC açık kalır.",
+    timerDescCountdown: (act) => `Aktarım bitti! Yeni istek gelmezse süre sonunda PC ${act}.`,
+    timerDescTriggered: "Windows kapatma komutu gönderildi. İptal için hemen tıklayın.",
+    timerWordShutdown: "kapanacak", timerWordSleep: "uykuya geçecek",
+    timerConsoleTip: "💡 PS5 / PS4 konsolu hakkında: Sony, bilgisayar uygulamalarının konsolu ağdan kapatmasına izin vermez. Konsol ayarlarından Power Saving / Rest Mode süresini aktif edebilirsiniz.",
+    toastTimerOn: "Otomatik kapatma etkinleştirildi", toastTimerOff: "Zamanlayıcı iptal edildi"
+  },
+  ru: {
+    navUpdates: "Обновления", navTimer: "Таймер",
+    updTitle: "Менеджер обновлений (PS5 / PS4)",
+    updSub: "Выберите подключённый диск для поиска новых обновлений PPSA/CUSA и безопасного переноса с подтверждением",
+    updScanBtn: "Сканировать и сравнить", updScanning: "Сравнение...",
+    updSourceLbl: "Исходный диск / папка (Read-Only):", updSourcePh: "Или путь, напр. G:\\Updates",
+    updTargetsLbl: "Целевые архивные диски (ПК):",
+    updTargetHint: "Файлы PS5 заменяются безопасно по частям; базовая игра PS4 полностью защищена.",
+    updEmpty: "Выберите исходный диск и нажмите «Сканировать и сравнить».",
+    updNoMatches: "Новых обновлений для игр в архиве не найдено.",
+    updCancelJob: "Отменить перенос",
+    updSummaryPs5: (n) => `${n} PS5 готово`, updSummaryPs4: (n) => `${n} PS4 готово`,
+    updSummaryUpToDate: (n) => `${n} актуально`, updSummaryUnmatched: (n) => `${n} нет в архиве`,
+    updDestFolder: "Папка назначения:", updFreeSpace: "Свободно:",
+    updNewFiles: "Новые файлы обновления:", updOldFiles: "Старые файлы в архиве:",
+    updBaseProtected: (n) => `🔒 ${n} базовых файлов защищено`,
+    updLowSpaceWarn: "⚠️ Мало свободного места (в окне подтверждения доступно удаление старых файлов сначала)",
+    updBtnPs5Apply: "Подтвердить и заменить (PS5)",
+    updBtnPs4Del: (n) => `Шаг 1: Удалить старое обновление (${n} ф.)`,
+    updBtnPs4Copy: (n) => `Шаг 2: Перенести новое обновление (${n} ф.)`,
+    updStep1Done: "Старое обновление удалено ✓ — готов Шаг 2", updDoneBadge: "Успешно обновлено ✓",
+    updPhaseCopy: "Безопасное копирование...", updPhaseVerify: "Проверка размера...", updPhaseDel: "Удаление старой версии...",
+    modalCancel: "Отмена", modalConfirm: "Подтвердить", modalDeleteBtn: "Да, удалить старое", modalCopyBtn: "Да, перенести",
+    modalPs5Title: "Подтвердить замену обновления PS5",
+    modalPs5Desc: (it) => `Новое обновление ${it.title_id} (${it.old_version} → ${it.new_version}) будет безопасно скопировано с проверкой размера и заменит старую версию.`,
+    modalDeleteFirstLbl: "Мало места: сначала удалить старые файлы этой игры, затем скопировать новые",
+    modalPs4DelTitle: "Шаг 1: Удаление старого обновления PS4",
+    modalPs4DelDesc: (it) => `Будут удалены ТОЛЬКО старые файлы обновления ${it.title_id} (базовая игра не затрагивается). Подтвердить?`,
+    modalPs4CopyTitle: "Шаг 2: Перенос нового обновления PS4",
+    modalPs4CopyDesc: (it) => `Новое обновление ${it.title_id} (${it.new_version}) будет безопасно скопировано в папку игры. Продолжить?`,
+    toastUpdScanDone: "Сравнение завершено", toastUpdPs5Started: "Начат безопасный перенос PS5",
+    toastUpdPs4Deleted: "Старое обновление PS4 удалено — подтвердите Шаг 2", toastUpdPs4Started: "Начат перенос обновления PS4",
+    toastUpdCancelled: "Запрошена отмена",
+    timerTitle: "Таймер автовыключения ПК",
+    timerSub: "Автоматически выключает или переводит ПК в сон после завершения передачи данных PS5 / PS4",
+    timerOn: "Включён", timerOff: "Выключен", timerCancelBtn: "Отменить выключение",
+    timerModeLbl: "Режим:", timerModeAfter: "После окончания передачи PS4 / PS5", timerModeCountdown: "Ручной таймер",
+    timerActionLbl: "Действие:", timerActionShutdown: "Выключить ПК", timerActionSleep: "Спящий режим",
+    timerGraceLbl: "Задержка после последнего файла (защита между частями .pkg):", timerCountdownLbl: "Длительность таймера:",
+    timerStateOff: "Выключен", timerStateWaiting: "Ожидание передачи...", timerStateTransferring: "Идёт передача (готов)",
+    timerStateCountdown: "Обратный отсчёт выключения!", timerStateTriggered: "Команда выключения отправлена (15 сек)",
+    timerDescOff: "Таймер выключен. Включите переключатель выше.",
+    timerDescWaiting: "Готов — отсчёт начнётся автоматически после завершения передачи.",
+    timerDescTransferring: "Идёт передача данных — ПК останется включён до полного завершения.",
+    timerDescCountdown: (act) => `Передача завершена! ПК выполнит «${act}» по окончании отсчёта.`,
+    timerDescTriggered: "Команда отправлена Windows. Нажмите Отмена, чтобы остановить.",
+    timerWordShutdown: "выключение", timerWordSleep: "сон",
+    timerConsoleTip: "💡 О консоли PS5 / PS4: Sony не позволяет ПК выключать консоль по сети. Настройте автопереход в режим покоя (Power Saving) в настройках самой консоли.",
+    toastTimerOn: "Таймер автовыключения включён", toastTimerOff: "Таймер отменён"
+  },
+  zh: {
+    navUpdates: "更新管理", navTimer: "定时关机",
+    updTitle: "智能更新管理 (PS5 / PS4)",
+    updSub: "选择新接入的硬盘，自动识别更新版本的 PPSA / CUSA 并经您确认后安全校验传输",
+    updScanBtn: "扫描并对比更新", updScanning: "对比中...",
+    updSourceLbl: "来源硬盘 / 目录（新更新 — 只读）：", updSourcePh: "或自定义路径如 G:\\Updates",
+    updTargetsLbl: "目标存档硬盘（本机）：",
+    updTargetHint: "PS5 分段安全校验替换；PS4 本体游戏文件严格受保护。",
+    updEmpty: "请选择来源硬盘并点击「扫描并对比更新」。",
+    updNoMatches: "未发现比本地存档更新的版本。",
+    updCancelJob: "取消传输",
+    updSummaryPs5: (n) => `${n} 个 PS5 待更新`, updSummaryPs4: (n) => `${n} 个 PS4 待更新`,
+    updSummaryUpToDate: (n) => `${n} 个已是最新`, updSummaryUnmatched: (n) => `${n} 个不在存档中`,
+    updDestFolder: "目标文件夹：", updFreeSpace: "可用空间：",
+    updNewFiles: "新更新文件（来源）：", updOldFiles: "目标旧文件：",
+    updBaseProtected: (n) => `🔒 ${n} 个本体文件受保护`,
+    updLowSpaceWarn: "⚠️ 目标空间不足（可在确认窗口勾选先删旧文件）",
+    updBtnPs5Apply: "确认并安全覆盖 PS5",
+    updBtnPs4Del: (n) => `第 1 步：确认删除旧更新 (${n} 文件)`,
+    updBtnPs4Copy: (n) => `第 2 步：确认传输新更新 (${n} 文件)`,
+    updStep1Done: "旧更新已删除 ✓ — 请确认第 2 步", updDoneBadge: "传输并更新成功 ✓",
+    updPhaseCopy: "安全复制中...", updPhaseVerify: "校验完整性...", updPhaseDel: "清理旧版本...",
+    modalCancel: "取消", modalConfirm: "确认", modalDeleteBtn: "确认删除旧版", modalCopyBtn: "确认传输新版",
+    modalPs5Title: "确认安全覆盖 PS5 更新",
+    modalPs5Desc: (it) => `将把 ${it.title_id} (${it.old_version} → ${it.new_version}) 分段安全复制并校验后替换旧版，来源硬盘只读不改。`,
+    modalDeleteFirstLbl: "空间不足：先删除该游戏旧文件，再复制新文件",
+    modalPs4DelTitle: "第 1 步：确认删除 PS4 旧更新",
+    modalPs4DelDesc: (it) => `仅删除以下 ${it.title_id} 的旧更新文件，绝不触碰游戏本体。确认删除？`,
+    modalPs4CopyTitle: "第 2 步：确认传输 PS4 新更新",
+    modalPs4CopyDesc: (it) => `将 ${it.title_id} (${it.new_version}) 安全复制校验至游戏目录。是否继续？`,
+    toastUpdScanDone: "更新对比完成", toastUpdPs5Started: "已开始 PS5 安全传输",
+    toastUpdPs4Deleted: "已删除 PS4 旧更新 — 请确认第 2 步传输", toastUpdPs4Started: "已开始 PS4 安全传输",
+    toastUpdCancelled: "已请求取消",
+    timerTitle: "传输完成自动关机定时器",
+    timerSub: "PS5 / PS4 数据传输完成并经过安全等待时间后，自动关闭电脑或进入睡眠",
+    timerOn: "已开启", timerOff: "已关闭", timerCancelBtn: "立即取消关机",
+    timerModeLbl: "触发模式：", timerModeAfter: "PS4 / PS5 传输完成后", timerModeCountdown: "手动倒计时",
+    timerActionLbl: "电源操作：", timerActionShutdown: "关闭电脑", timerActionSleep: "睡眠模式",
+    timerGraceLbl: "最后分包完成后的安全等待时间（防止分包切换误关机）：", timerCountdownLbl: "手动倒计时时长：",
+    timerStateOff: "已关闭", timerStateWaiting: "等待主机传输...", timerStateTransferring: "传输进行中（已就绪）",
+    timerStateCountdown: "关机倒计时中！", timerStateTriggered: "已发送关机命令（15秒可取消）",
+    timerDescOff: "定时器未开启，打开上方开关即可启用。",
+    timerDescWaiting: "已就绪 — 主机传输开始并完成后将自动启动倒计时。",
+    timerDescTransferring: "正在传输数据 — 传输全部完成前电脑不会关机。",
+    timerDescCountdown: (act) => `传输已完成！若无新请求，倒计时结束后电脑将${act}。`,
+    timerDescTriggered: "已向 Windows 发送关机指令，点击取消可立即中止。",
+    timerWordShutdown: "关机", timerWordSleep: "睡眠",
+    timerConsoleTip: "💡 关于 PS5 / PS4 主机：索尼不允许电脑通过局域网关闭未破解主机，请在主机「省电设定 / 待机模式」中设置空闲自动休眠。",
+    toastTimerOn: "自动关机定时已开启", toastTimerOff: "定时关机已取消"
+  },
+  es: {
+    navUpdates: "Actualiz.", navTimer: "Temporiz.",
+    updTitle: "Gestor Inteligente de Actualizaciones (PS5 / PS4)",
+    updSub: "Elige el disco nuevo conectado para detectar actualizaciones PPSA/CUSA y transferirlas con seguridad y tu permiso",
+    updScanBtn: "Escanear y comparar", updScanning: "Comparando...",
+    updSourceLbl: "Disco / carpeta origen (Solo lectura):", updSourcePh: "O ruta ej. G:\\Updates",
+    updTargetsLbl: "Discos de archivo destino (PC):",
+    updTargetHint: "PS5 se reemplaza de forma segura parte por parte; el juego base de PS4 está protegido.",
+    updEmpty: "Selecciona un disco origen y pulsa «Escanear y comparar».",
+    updNoMatches: "No se encontraron actualizaciones más recientes para tus juegos.",
+    updCancelJob: "Cancelar",
+    updSummaryPs5: (n) => `${n} PS5 listas`, updSummaryPs4: (n) => `${n} PS4 listas`,
+    updSummaryUpToDate: (n) => `${n} al día`, updSummaryUnmatched: (n) => `${n} fuera del archivo`,
+    updDestFolder: "Destino:", updFreeSpace: "Espacio libre:",
+    updNewFiles: "Archivos nuevos:", updOldFiles: "Archivos antiguos en destino:",
+    updBaseProtected: (n) => `🔒 ${n} archivo(s) base protegidos`,
+    updLowSpaceWarn: "⚠️ Poco espacio libre (opción de borrar antiguos primero disponible al confirmar)",
+    updBtnPs5Apply: "Aprobar y sobrescribir PS5",
+    updBtnPs4Del: (n) => `Paso 1: Borrar actualización antigua (${n} arch.)`,
+    updBtnPs4Copy: (n) => `Paso 2: Transferir nueva actualización (${n} arch.)`,
+    updStep1Done: "Antigua borrada ✓ — Listo para Paso 2", updDoneBadge: "Actualizado correctamente ✓",
+    updPhaseCopy: "Copiando con seguridad...", updPhaseVerify: "Verificando integridad...", updPhaseDel: "Eliminando versión anterior...",
+    modalCancel: "Cancelar", modalConfirm: "Confirmar", modalDeleteBtn: "Sí, borrar antigua", modalCopyBtn: "Sí, transferir",
+    modalPs5Title: "Confirmar sobrescritura segura PS5",
+    modalPs5Desc: (it) => `Se copiará ${it.title_id} (${it.old_version} → ${it.new_version}) con verificación de tamaño antes de reemplazar la versión anterior.`,
+    modalDeleteFirstLbl: "Poco espacio: borrar primero los archivos antiguos de este juego",
+    modalPs4DelTitle: "Paso 1: Confirmar borrado de actualización PS4",
+    modalPs4DelDesc: (it) => `Solo se borrarán los archivos de actualización antiguos de ${it.title_id} (nunca el juego base). ¿Confirmas?`,
+    modalPs4CopyTitle: "Paso 2: Confirmar transferencia PS4",
+    modalPs4CopyDesc: (it) => `Se transferirá la nueva actualización ${it.title_id} (${it.new_version}) con verificación. ¿Continuar?`,
+    toastUpdScanDone: "Comparación completada", toastUpdPs5Started: "Transferencia segura PS5 iniciada",
+    toastUpdPs4Deleted: "Actualización antigua borrada — confirma Paso 2", toastUpdPs4Started: "Transferencia PS4 iniciada",
+    toastUpdCancelled: "Cancelación solicitada",
+    timerTitle: "Temporizador de apagado automático",
+    timerSub: "Apaga o suspende el PC automáticamente al terminar la transferencia PS5 / PS4",
+    timerOn: "Activo", timerOff: "Desactivado", timerCancelBtn: "Cancelar apagado",
+    timerModeLbl: "Modo:", timerModeAfter: "Al terminar transferencia PS4 / PS5", timerModeCountdown: "Cuenta atrás manual",
+    timerActionLbl: "Acción:", timerActionShutdown: "Apagar PC", timerActionSleep: "Suspender (Sleep)",
+    timerGraceLbl: "Espera de seguridad tras el último archivo (evita apagar entre partes .pkg):", timerCountdownLbl: "Duración manual:",
+    timerStateOff: "Desactivado", timerStateWaiting: "Esperando transferencia...", timerStateTransferring: "Transferencia activa (Armado)",
+    timerStateCountdown: "¡Cuenta atrás de apagado activa!", timerStateTriggered: "Apagado enviado (15s para cancelar)",
+    timerDescOff: "Temporizador apagado. Activa el interruptor superior.",
+    timerDescWaiting: "Armado — la cuenta atrás empezará cuando termine la transferencia.",
+    timerDescTransferring: "Transferencia en curso — el PC seguirá encendido hasta terminar.",
+    timerDescCountdown: (act) => `¡Transferencia terminada! El PC pasará a ${act} al llegar a cero.`,
+    timerDescTriggered: "Comando enviado a Windows. Pulsa Cancelar para detenerlo.",
+    timerWordShutdown: "apagado", timerWordSleep: "suspensión",
+    timerConsoleTip: "💡 Sobre PS5 / PS4: Sony no permite apagar la consola desde el PC por red. Activa el modo de reposo automático en los ajustes de energía de tu consola.",
+    toastTimerOn: "Temporizador activado", toastTimerOff: "Temporizador cancelado"
+  },
+  fr: {
+    navUpdates: "Mises à jour", navTimer: "Minuteur",
+    updTitle: "Gestionnaire intelligent de mises à jour (PS5 / PS4)",
+    updSub: "Sélectionnez le nouveau disque pour détecter les mises à jour PPSA/CUSA et les transférer en sécurité avec votre accord",
+    updScanBtn: "Scanner et comparer", updScanning: "Comparaison...",
+    updSourceLbl: "Disque / dossier source (Lecture seule) :", updSourcePh: "Ou chemin ex. G:\\Updates",
+    updTargetsLbl: "Disques d'archive cibles (PC) :",
+    updTargetHint: "PS5 remplacé en sécurité partie par partie ; le jeu de base PS4 est protégé.",
+    updEmpty: "Sélectionnez un disque source puis cliquez sur « Scanner et comparer ».",
+    updNoMatches: "Aucune mise à jour plus récente trouvée pour votre archive.",
+    updCancelJob: "Annuler",
+    updSummaryPs5: (n) => `${n} PS5 prêtes`, updSummaryPs4: (n) => `${n} PS4 prêtes`,
+    updSummaryUpToDate: (n) => `${n} à jour`, updSummaryUnmatched: (n) => `${n} hors archive`,
+    updDestFolder: "Destination :", updFreeSpace: "Espace libre :",
+    updNewFiles: "Nouveaux fichiers :", updOldFiles: "Anciens fichiers cible :",
+    updBaseProtected: (n) => `🔒 ${n} fichier(s) de base protégés`,
+    updLowSpaceWarn: "⚠️ Espace libre faible (option de suppression préalable disponible à la confirmation)",
+    updBtnPs5Apply: "Approuver et remplacer PS5",
+    updBtnPs4Del: (n) => `Étape 1 : Supprimer l'ancienne MÀJ (${n} fich.)`,
+    updBtnPs4Copy: (n) => `Étape 2 : Transférer la nouvelle MÀJ (${n} fich.)`,
+    updStep1Done: "Ancienne MÀJ supprimée ✓ — Prêt pour l'étape 2", updDoneBadge: "Mis à jour avec succès ✓",
+    updPhaseCopy: "Copie sécurisée...", updPhaseVerify: "Vérification taille...", updPhaseDel: "Suppression ancienne version...",
+    modalCancel: "Annuler", modalConfirm: "Confirmer", modalDeleteBtn: "Oui, supprimer", modalCopyBtn: "Oui, transférer",
+    modalPs5Title: "Confirmer le remplacement sécurisé PS5",
+    modalPs5Desc: (it) => `${it.title_id} (${it.old_version} → ${it.new_version}) sera copié avec vérification avant de remplacer l'ancienne version.`,
+    modalDeleteFirstLbl: "Espace faible : supprimer d'abord les anciens fichiers de ce jeu",
+    modalPs4DelTitle: "Étape 1 : Confirmer la suppression (PS4)",
+    modalPs4DelDesc: (it) => `Seuls les anciens fichiers de mise à jour de ${it.title_id} seront supprimés (jeu de base intact). Confirmer ?`,
+    modalPs4CopyTitle: "Étape 2 : Confirmer le transfert (PS4)",
+    modalPs4CopyDesc: (it) => `La nouvelle mise à jour ${it.title_id} (${it.new_version}) sera copiée avec vérification. Continuer ?`,
+    toastUpdScanDone: "Comparaison terminée", toastUpdPs5Started: "Transfert sécurisé PS5 démarré",
+    toastUpdPs4Deleted: "Ancienne MÀJ PS4 supprimée — confirmez l'étape 2", toastUpdPs4Started: "Transfert PS4 démarré",
+    toastUpdCancelled: "Annulation demandée",
+    timerTitle: "Minuteur d'arrêt automatique du PC",
+    timerSub: "Éteint ou met en veille le PC automatiquement après la fin du transfert PS5 / PS4",
+    timerOn: "Activé", timerOff: "Désactivé", timerCancelBtn: "Annuler l'arrêt",
+    timerModeLbl: "Mode :", timerModeAfter: "Après la fin du transfert PS4 / PS5", timerModeCountdown: "Compte à rebours manuel",
+    timerActionLbl: "Action :", timerActionShutdown: "Éteindre le PC", timerActionSleep: "Mettre en veille",
+    timerGraceLbl: "Délai de sécurité après le dernier fichier (évite l'arrêt entre parties .pkg) :", timerCountdownLbl: "Durée manuelle :",
+    timerStateOff: "Désactivé", timerStateWaiting: "En attente du transfert...", timerStateTransferring: "Transfert actif (Armé)",
+    timerStateCountdown: "Compte à rebours actif !", timerStateTriggered: "Arrêt lancé (15s pour annuler)",
+    timerDescOff: "Minuteur désactivé. Activez l'interrupteur ci-dessus.",
+    timerDescWaiting: "Armé — le décompte démarrera dès la fin du transfert console.",
+    timerDescTransferring: "Transfert en cours — le PC reste allumé jusqu'à la fin.",
+    timerDescCountdown: (act) => `Transfert terminé ! Le PC passera en ${act} à zéro.`,
+    timerDescTriggered: "Commande envoyée à Windows. Cliquez sur Annuler pour stopper.",
+    timerWordShutdown: "arrêt", timerWordSleep: "veille",
+    timerConsoleTip: "💡 Note PS5 / PS4 : Sony n'autorise pas l'extinction de la console depuis le PC. Activez le mode repos automatique dans les paramètres d'alimentation de la console.",
+    toastTimerOn: "Minuteur d'arrêt activé", toastTimerOff: "Minuteur annulé"
+  }
+};
+Object.keys(I18N_EXTRA).forEach(code => {
+  if (I18N[code]) Object.assign(I18N[code], I18N_EXTRA[code]);
+});
+
 let currentLang = "fa";
 let langInitialized = false;
 let lastStatusData = null;
@@ -1610,6 +2432,8 @@ function applyStaticTranslations() {
   document.getElementById('lblNavAlerts').textContent = T('navAlerts');
   document.getElementById('lblNavLog').textContent = T('navLog');
   document.getElementById('lblNavDrives').textContent = T('navDrives');
+  document.getElementById('lblNavUpdates').textContent = T('navUpdates');
+  document.getElementById('lblNavTimer').textContent = T('navTimer');
 
   const scanBtn = document.getElementById('scanBtn');
   if (!scanBtn.disabled) scanBtn.textContent = T('rescan');
@@ -1636,8 +2460,34 @@ function applyStaticTranslations() {
   document.getElementById('lblOfflineTitle').textContent = T('offlineTitle');
   document.getElementById('lblOfflineDesc').textContent = T('offlineDesc');
 
+  // Updates Tab static translations
+  document.getElementById('lblUpdTitle').textContent = T('updTitle');
+  document.getElementById('lblUpdSub').textContent = T('updSub');
+  const uScanBtn = document.getElementById('btnUpdScan');
+  if (uScanBtn && !uScanBtn.disabled) uScanBtn.textContent = T('updScanBtn');
+  document.getElementById('lblUpdSource').textContent = T('updSourceLbl');
+  document.getElementById('updSourceCustom').placeholder = T('updSourcePh');
+  document.getElementById('lblUpdTargets').textContent = T('updTargetsLbl');
+  document.getElementById('lblUpdTargetHint').textContent = T('updTargetHint');
+  document.getElementById('btnUpdCancelJob').textContent = T('updCancelJob');
+  document.getElementById('btnModalCancel').textContent = T('modalCancel');
+
+  // Timer Tab static translations
+  document.getElementById('lblTimerTitle').textContent = T('timerTitle');
+  document.getElementById('lblTimerSub').textContent = T('timerSub');
+  document.getElementById('btnTimerCancel').textContent = T('timerCancelBtn');
+  document.getElementById('lblTimerMode').textContent = T('timerModeLbl');
+  document.getElementById('btnModeAfterTransfer').textContent = T('timerModeAfter');
+  document.getElementById('btnModeCountdown').textContent = T('timerModeCountdown');
+  document.getElementById('lblTimerAction').textContent = T('timerActionLbl');
+  document.getElementById('btnActionShutdown').textContent = T('timerActionShutdown');
+  document.getElementById('btnActionSleep').textContent = T('timerActionSleep');
+  document.getElementById('lblTimerGrace').textContent = T('timerGraceLbl');
+  document.getElementById('lblTimerCountdown').textContent = T('timerCountdownLbl');
+  document.getElementById('lblTimerConsoleTip').textContent = T('timerConsoleTip');
+
   // Apply directional alignment on localized panels
-  const dirTargets = ['panelAlerts', 'panelLog', 'panelDrives', 'pcDrivesList', 'alertsList', 'logsList', 'drivesList', 'addForm', 'settingsStrip', 'toast'];
+  const dirTargets = ['panelAlerts', 'panelLog', 'panelDrives', 'panelUpdates', 'panelTimer', 'confirmModalBox', 'pcDrivesList', 'alertsList', 'logsList', 'drivesList', 'updItemsList', 'addForm', 'settingsStrip', 'toast'];
   dirTargets.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.style.direction = dir;
@@ -2033,6 +2883,464 @@ function renderStatus(data) {
       </div>
     </div>
   `).join('') : `<div class="muted">${escHtml(T('noDrives'))}</div>`;
+
+  // Updates & Timer Tabs
+  renderUpdates(data);
+  renderTimer(data);
+}
+
+/* ================= SMART UPDATE MANAGER (PS5 / PS4) ================= */
+let _lastAvailDrivesKey = '';
+let _selectedUpdTargets = new Set();
+let _lastUpdItemsById = {};
+let _pendingModalAction = null;
+
+function getEffectiveUpdSource() {
+  const custom = (document.getElementById('updSourceCustom').value || '').trim();
+  if (custom) return custom;
+  return (document.getElementById('updSourceSelect').value || '').trim();
+}
+
+function syncUpdDriveControls(data) {
+  const avail = data.available_drives || [];
+  const scanPaths = (data.config && data.config.scan_paths) ? data.config.scan_paths : [];
+  const allTargets = Array.from(new Set([...scanPaths, ...avail.filter(d => !d.toUpperCase().startsWith('C:'))]));
+  const key = avail.join('|') + '||' + allTargets.join('|');
+  if (key === _lastAvailDrivesKey) return;
+  _lastAvailDrivesKey = key;
+
+  const sel = document.getElementById('updSourceSelect');
+  const prevSrc = sel.value;
+  const nonC = avail.filter(d => !d.toUpperCase().startsWith('C:'));
+  const srcOptions = nonC.length ? nonC : avail;
+  sel.innerHTML = srcOptions.length
+    ? srcOptions.map(d => `<option value="${escHtml(d)}">${escHtml(d)}</option>`).join('')
+    : '<option value="">--</option>';
+  if (prevSrc && srcOptions.includes(prevSrc)) {
+    sel.value = prevSrc;
+  } else if (srcOptions.length) {
+    // Default to the last connected non-C drive (typically newly plugged-in USB HDD)
+    sel.value = srcOptions[srcOptions.length - 1];
+  }
+
+  // Initialize targets to all non-source archive drives
+  if (!_selectedUpdTargets.size) {
+    allTargets.forEach(p => _selectedUpdTargets.add(p));
+  }
+  renderUpdTargetChips(allTargets);
+}
+
+function renderUpdTargetChips(allTargets) {
+  const src = getEffectiveUpdSource().toLowerCase();
+  const box = document.getElementById('updTargetChips');
+  if (!allTargets || !allTargets.length) {
+    box.innerHTML = `<span class="muted">${escHtml(T('noDrives'))}</span>`;
+    return;
+  }
+  box.innerHTML = allTargets.map(p => {
+    const isSame = src && (p.toLowerCase() === src || src.startsWith(p.toLowerCase()));
+    const sel = !isSame && _selectedUpdTargets.has(p);
+    return `<button type="button" class="target-chip ${sel ? 'selected' : ''} ${isSame ? 'disabled' : ''}" onclick='toggleUpdTarget(${JSON.stringify(p)})'>${sel ? '✓ ' : ''}${escHtml(p)}</button>`;
+  }).join('');
+}
+
+function onUpdSourceChange() {
+  if (!lastStatusData) return;
+  const avail = lastStatusData.available_drives || [];
+  const scanPaths = (lastStatusData.config && lastStatusData.config.scan_paths) ? lastStatusData.config.scan_paths : [];
+  const allTargets = Array.from(new Set([...scanPaths, ...avail.filter(d => !d.toUpperCase().startsWith('C:'))]));
+  renderUpdTargetChips(allTargets);
+}
+
+function toggleUpdTarget(p) {
+  if (_selectedUpdTargets.has(p)) _selectedUpdTargets.delete(p);
+  else _selectedUpdTargets.add(p);
+  onUpdSourceChange();
+}
+
+async function runUpdateScan() {
+  const src = getEffectiveUpdSource();
+  const targets = Array.from(_selectedUpdTargets).filter(t => t.toLowerCase() !== src.toLowerCase());
+  const btn = document.getElementById('btnUpdScan');
+  btn.disabled = true;
+  btn.textContent = T('updScanning');
+  try {
+    const res = await fetch('/api/updates/scan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ source_path: src, target_paths: targets })
+    });
+    const out = await res.json();
+    if (!out.ok) {
+      showToast(out.error || 'Error');
+    } else {
+      showToast(T('toastUpdScanDone'));
+    }
+  } catch (e) {
+    showToast(String(e));
+  }
+  btn.disabled = false;
+  btn.textContent = T('updScanBtn');
+  refresh();
+}
+
+function openConfirmModal(opts) {
+  _pendingModalAction = opts.onConfirm;
+  document.getElementById('modalTitle').textContent = opts.title;
+  document.getElementById('modalDesc').textContent = opts.desc;
+  const filesBox = document.getElementById('modalFiles');
+  filesBox.innerHTML = (opts.files || []).map(f => `
+    <div class="upd-file-row">
+      <span class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(f.filename)}</span>
+      <span class="mono muted" style="flex-shrink:0;">${escHtml(fmtSize(f.size))}</span>
+    </div>
+  `).join('');
+  const dfWrap = document.getElementById('modalDeleteFirstWrap');
+  const dfChk = document.getElementById('modalDeleteFirstChk');
+  if (opts.showDeleteFirst) {
+    dfWrap.style.display = 'flex';
+    dfChk.checked = false;
+    document.getElementById('modalDeleteFirstLbl').textContent = T('modalDeleteFirstLbl');
+  } else {
+    dfWrap.style.display = 'none';
+    dfChk.checked = false;
+  }
+  const okBtn = document.getElementById('btnModalOk');
+  okBtn.textContent = opts.okLabel || T('modalConfirm');
+  okBtn.className = opts.danger ? 'btn-danger' : 'btn-primary';
+  if (opts.danger) {
+    okBtn.style.padding = '9px 18px';
+    okBtn.style.fontSize = '13px';
+    okBtn.style.fontWeight = '600';
+  } else {
+    okBtn.style.padding = '';
+    okBtn.style.fontSize = '';
+    okBtn.style.fontWeight = '';
+  }
+  document.getElementById('confirmModal').classList.add('open');
+}
+
+function closeConfirmModal() {
+  _pendingModalAction = null;
+  document.getElementById('confirmModal').classList.remove('open');
+}
+
+async function confirmModalExecute() {
+  const fn = _pendingModalAction;
+  const deleteFirst = !!document.getElementById('modalDeleteFirstChk').checked;
+  closeConfirmModal();
+  if (fn) await fn(deleteFirst);
+}
+
+function askPs5Apply(itemId) {
+  const it = _lastUpdItemsById[itemId];
+  if (!it) return;
+  openConfirmModal({
+    title: T('modalPs5Title'),
+    desc: T('modalPs5Desc')(it),
+    files: it.new_files || [],
+    showDeleteFirst: !!it.low_space,
+    okLabel: T('modalCopyBtn'),
+    danger: false,
+    onConfirm: async (deleteFirst) => {
+      const res = await fetch('/api/updates/ps5/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ item_id: itemId, delete_old_first: deleteFirst })
+      });
+      const out = await res.json();
+      if (!out.ok) showToast(out.error || 'Error');
+      else showToast(T('toastUpdPs5Started'));
+      refresh();
+    }
+  });
+}
+
+function askPs4Delete(itemId) {
+  const it = _lastUpdItemsById[itemId];
+  if (!it) return;
+  openConfirmModal({
+    title: T('modalPs4DelTitle'),
+    desc: T('modalPs4DelDesc')(it),
+    files: it.old_files || [],
+    showDeleteFirst: false,
+    okLabel: T('modalDeleteBtn'),
+    danger: true,
+    onConfirm: async () => {
+      const res = await fetch('/api/updates/ps4/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ item_id: itemId })
+      });
+      const out = await res.json();
+      if (!out.ok) showToast(out.error || 'Error');
+      else showToast(T('toastUpdPs4Deleted'));
+      refresh();
+    }
+  });
+}
+
+function askPs4Transfer(itemId) {
+  const it = _lastUpdItemsById[itemId];
+  if (!it) return;
+  openConfirmModal({
+    title: T('modalPs4CopyTitle'),
+    desc: T('modalPs4CopyDesc')(it),
+    files: it.new_files || [],
+    showDeleteFirst: false,
+    okLabel: T('modalCopyBtn'),
+    danger: false,
+    onConfirm: async () => {
+      const res = await fetch('/api/updates/ps4/transfer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ item_id: itemId })
+      });
+      const out = await res.json();
+      if (!out.ok) showToast(out.error || 'Error');
+      else showToast(T('toastUpdPs4Started'));
+      refresh();
+    }
+  });
+}
+
+async function cancelUpdateJob() {
+  await fetch('/api/updates/cancel', { method: 'POST' });
+  showToast(T('toastUpdCancelled'));
+  refresh();
+}
+
+function renderUpdates(data) {
+  syncUpdDriveControls(data);
+  const upd = data.updates || {};
+  const job = upd.job || {};
+  const items = upd.items || [];
+  _lastUpdItemsById = {};
+  items.forEach(it => { _lastUpdItemsById[it.id] = it; });
+
+  // Sidebar live dot
+  document.getElementById('updateDot').style.display = job.active ? 'block' : 'none';
+
+  // Live transfer job banner
+  const jb = document.getElementById('updJobBanner');
+  if (job.active) {
+    jb.style.display = 'flex';
+    document.getElementById('updJobPlat').textContent = job.platform || 'PS';
+    document.getElementById('updJobTitle').textContent = job.title_id || '';
+    const phMap = { copying: T('updPhaseCopy'), verifying: T('updPhaseVerify'), deleting: T('updPhaseDel') };
+    document.getElementById('updJobPhase').textContent = `${phMap[job.phase] || job.phase} (${job.files_done}/${job.files_total})`;
+    document.getElementById('updJobSpeed').textContent = `${Number(job.speed_mbps || 0).toFixed(1)} MB/s`;
+    document.getElementById('updJobPct').textContent = `${Number(job.percent || 0).toFixed(1)}%`;
+    document.getElementById('updJobBar').style.width = `${Number(job.percent || 0)}%`;
+    document.getElementById('updJobFile').textContent = job.current_file || '';
+    document.getElementById('updJobBytes').textContent = `${fmtSize(job.copied_bytes)} / ${fmtSize(job.total_bytes)}`;
+  } else {
+    jb.style.display = 'none';
+  }
+
+  // Summary strip
+  const sumRow = document.getElementById('updSummaryRow');
+  if (upd.source_path) {
+    const ps5Cnt = items.filter(i => i.platform === 'PS5').length;
+    const ps4Cnt = items.filter(i => i.platform === 'PS4').length;
+    sumRow.style.display = 'flex';
+    sumRow.innerHTML = `
+      <span class="pill-tag t-info">${escHtml(T('updSummaryPs5')(ps5Cnt))}</span>
+      <span class="pill-tag t-info">${escHtml(T('updSummaryPs4')(ps4Cnt))}</span>
+      <span class="pill-tag t-ok">${escHtml(T('updSummaryUpToDate')(upd.up_to_date_count || 0))}</span>
+      <span class="pill-tag t-cnt">${escHtml(T('updSummaryUnmatched')(upd.unmatched_source_count || 0))}</span>
+    `;
+  } else {
+    sumRow.style.display = 'none';
+  }
+
+  const listEl = document.getElementById('updItemsList');
+  if (!upd.source_path) {
+    listEl.innerHTML = `<div class="muted">${escHtml(T('updEmpty'))}</div>`;
+    return;
+  }
+  if (!items.length) {
+    listEl.innerHTML = `<div class="muted">${escHtml(T('updNoMatches'))}</div>`;
+    return;
+  }
+
+  listEl.innerHTML = items.map(it => {
+    const isPs5 = it.platform === 'PS5';
+    const disabledAttr = job.active ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : '';
+    let actionHtml = '';
+    if (it.status === 'done') {
+      actionHtml = `<span class="pill-tag t-ok" style="padding:6px 12px;font-size:12px;">${escHtml(T('updDoneBadge'))}</span>`;
+    } else if (isPs5) {
+      actionHtml = `<button class="btn-primary" ${disabledAttr} onclick='askPs5Apply(${JSON.stringify(it.id)})'>${escHtml(T('updBtnPs5Apply'))}</button>`;
+    } else if (it.status === 'ps4_needs_delete_confirm') {
+      actionHtml = `<button class="btn-danger" style="padding:8px 14px;font-size:12.5px;font-weight:600;" ${disabledAttr} onclick='askPs4Delete(${JSON.stringify(it.id)})'>${escHtml(T('updBtnPs4Del')((it.old_files || []).length))}</button>`;
+    } else {
+      const step1Badge = it.status === 'ps4_old_deleted'
+        ? `<span class="pill-tag t-ok">${escHtml(T('updStep1Done'))}</span>`
+        : '';
+      actionHtml = `
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          ${step1Badge}
+          <button class="btn-primary" ${disabledAttr} onclick='askPs4Transfer(${JSON.stringify(it.id)})'>${escHtml(T('updBtnPs4Copy')((it.new_files || []).length))}</button>
+        </div>
+      `;
+    }
+
+    const oldFilesHtml = (it.old_files && it.old_files.length) ? `
+      <div style="font-size:11.5px;color:var(--amber);font-weight:600;margin-top:2px;">${escHtml(T('updOldFiles'))} (${it.old_files.length} • ${escHtml(fmtSize(it.total_old_bytes))})</div>
+      <div class="upd-file-box">
+        ${it.old_files.map(f => `<div class="upd-file-row"><span class="mono" style="color:#ffd08a;">${escHtml(f.filename)}</span><span class="mono muted">${escHtml(fmtSize(f.size))}</span></div>`).join('')}
+      </div>
+    ` : '';
+
+    const newFilesHtml = (it.new_files && it.new_files.length) ? `
+      <div style="font-size:11.5px;color:#67e8ff;font-weight:600;margin-top:2px;">${escHtml(T('updNewFiles'))} (${it.new_files.length} • ${escHtml(fmtSize(it.total_copy_bytes))})</div>
+      <div class="upd-file-box">
+        ${it.new_files.map(f => `<div class="upd-file-row"><span class="mono" style="color:#e6f7ff;">${escHtml(f.filename)}</span><span class="mono muted">${escHtml(fmtSize(f.size))}</span></div>`).join('')}
+      </div>
+    ` : '';
+
+    const baseBadge = (!isPs5 && it.base_files_protected > 0)
+      ? `<span class="pill-tag t-ok">${escHtml(T('updBaseProtected')(it.base_files_protected))}</span>`
+      : '';
+    const lowSpaceHtml = (it.low_space && it.status !== 'done')
+      ? `<div style="font-size:11.5px;color:var(--amber);">${escHtml(T('updLowSpaceWarn'))}</div>`
+      : '';
+    const errHtml = it.error
+      ? `<div style="font-size:11.5px;color:#ff8090;">${escHtml(it.error)}</div>`
+      : '';
+
+    return `
+      <div class="upd-card ${isPs5 ? 'ps5' : 'ps4'} ${it.status === 'done' ? 'done' : ''}">
+        <div class="upd-card-head">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <span class="pill-tag ${isPs5 ? 't-info' : 't-warn'}">${escHtml(it.platform)}</span>
+            <span class="mono" style="font-weight:700;color:#fff;font-size:13.5px;">${escHtml(it.title_id)}</span>
+            <span class="pill-tag t-cnt">${escHtml(it.region)}</span>
+            <span class="pill-tag t-ok mono">${escHtml(it.old_version)} → ${escHtml(it.new_version)}</span>
+            ${baseBadge}
+          </div>
+          ${actionHtml}
+        </div>
+        <div class="muted" style="display:flex;flex-wrap:wrap;gap:12px;">
+          <span>${escHtml(T('updDestFolder'))} <span class="mono" style="color:#d6e7ff;">${escHtml(it.dest_dir)}</span></span>
+          <span>${escHtml(T('updFreeSpace'))} <strong style="color:#22e58b;">${escHtml(fmtCap(it.dest_free_bytes))}</strong></span>
+        </div>
+        ${lowSpaceHtml}
+        ${errHtml}
+        ${oldFilesHtml}
+        ${newFilesHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+/* ================= AUTO-SHUTDOWN TIMER ================= */
+let _lastTimerState = {};
+
+function fmtClock(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+}
+
+async function toggleTimerEnabled() {
+  const next = !_lastTimerState.enabled;
+  await fetch('/api/timer/config', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ enabled: next })
+  });
+  showToast(next ? T('toastTimerOn') : T('toastTimerOff'));
+  refresh();
+}
+
+async function setTimerSetting(patch) {
+  await fetch('/api/timer/config', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(patch)
+  });
+  refresh();
+}
+
+async function cancelShutdownTimer() {
+  await fetch('/api/timer/cancel', { method: 'POST' });
+  showToast(T('toastTimerOff'));
+  refresh();
+}
+
+function renderTimer(data) {
+  const tm = data.shutdown || {};
+  _lastTimerState = tm;
+  const enabled = !!tm.enabled;
+  const state = tm.state || 'off';
+  const mode = tm.mode || 'after_transfer';
+  const action = tm.action || 'shutdown';
+
+  // Sidebar live dot
+  const tDot = document.getElementById('timerDot');
+  tDot.style.display = enabled ? 'block' : 'none';
+  tDot.style.background = (state === 'countdown' || state === 'triggered') ? 'var(--amber)' : 'var(--cyan)';
+  tDot.style.boxShadow = (state === 'countdown' || state === 'triggered') ? '0 0 9px var(--amber)' : '0 0 9px var(--cyan)';
+
+  document.getElementById('timerEnableSwitch').classList.toggle('on', enabled);
+  const togLbl = document.getElementById('lblTimerToggleText');
+  togLbl.textContent = enabled ? T('timerOn') : T('timerOff');
+  togLbl.style.color = enabled ? 'var(--cyan)' : 'var(--muted)';
+
+  const hero = document.getElementById('timerHeroBox');
+  hero.className = 'timer-hero' + (state === 'countdown' || state === 'triggered' ? ' counting' : (enabled ? ' armed' : ''));
+
+  const badge = document.getElementById('timerStateBadge');
+  const desc = document.getElementById('timerStateDesc');
+  const actWord = action === 'sleep' ? T('timerWordSleep') : T('timerWordShutdown');
+
+  if (state === 'triggered') {
+    badge.className = 'pill-tag t-err';
+    badge.textContent = T('timerStateTriggered');
+    desc.textContent = T('timerDescTriggered');
+  } else if (state === 'countdown') {
+    badge.className = 'pill-tag t-warn';
+    badge.textContent = T('timerStateCountdown');
+    desc.textContent = T('timerDescCountdown')(actWord);
+  } else if (state === 'transferring') {
+    badge.className = 'pill-tag t-ok';
+    badge.textContent = T('timerStateTransferring');
+    desc.textContent = T('timerDescTransferring');
+  } else if (state === 'waiting') {
+    badge.className = 'pill-tag t-info';
+    badge.textContent = T('timerStateWaiting');
+    desc.textContent = T('timerDescWaiting');
+  } else {
+    badge.className = 'pill-tag t-cnt';
+    badge.textContent = T('timerStateOff');
+    desc.textContent = T('timerDescOff');
+  }
+
+  const displaySec = enabled
+    ? (tm.remaining_seconds || 0)
+    : (mode === 'countdown' ? (tm.countdown_minutes || 60) * 60 : (tm.idle_minutes || 3) * 60);
+  document.getElementById('timerClock').textContent = fmtClock(displaySec);
+  document.getElementById('btnTimerCancel').style.display = (enabled || state === 'triggered') ? 'inline-block' : 'none';
+
+  document.getElementById('btnModeAfterTransfer').classList.toggle('active', mode === 'after_transfer');
+  document.getElementById('btnModeCountdown').classList.toggle('active', mode === 'countdown');
+  document.getElementById('btnActionShutdown').classList.toggle('active', action === 'shutdown');
+  document.getElementById('btnActionSleep').classList.toggle('active', action === 'sleep');
+
+  document.getElementById('boxIdleDelay').style.display = mode === 'after_transfer' ? 'flex' : 'none';
+  document.getElementById('boxCountdownDelay').style.display = mode === 'countdown' ? 'flex' : 'none';
+
+  document.querySelectorAll('#gracePills .choice-pill').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.min) === Number(tm.idle_minutes || 3));
+  });
+  document.querySelectorAll('#countdownPills .choice-pill').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.cmin) === Number(tm.countdown_minutes || 60));
+  });
 }
 
 async function refresh() {
@@ -2058,6 +3366,8 @@ class WebUIHandler(http.server.BaseHTTPRequestHandler):
     tracker = None
     cfg = None
     disk_monitor = None
+    shutdown_mgr = None
+    update_mgr = None
 
     def log_message(self, format, *args):
         pass
@@ -2116,6 +3426,8 @@ class WebUIHandler(http.server.BaseHTTPRequestHandler):
                 "pc_drives": pc_drives,
                 "scanner": self.scanner.get_summary(),
                 "tracker": self.tracker.get_snapshot(),
+                "shutdown": self.shutdown_mgr.get_status() if self.shutdown_mgr else {},
+                "updates": self.update_mgr.get_status() if self.update_mgr else {},
             })
         else:
             self.send_error(404)
@@ -2182,6 +3494,64 @@ class WebUIHandler(http.server.BaseHTTPRequestHandler):
                 "offline_mode": self.tracker.offline_mode,
                 "language": self.cfg.get("language", "fa"),
             })
+        elif path == "/api/timer/config":
+            data = self._read_json()
+            if self.shutdown_mgr:
+                st = self.shutdown_mgr.configure(
+                    enabled=data.get("enabled") if "enabled" in data else None,
+                    mode=data.get("mode"),
+                    action=data.get("action"),
+                    idle_minutes=data.get("idle_minutes"),
+                    countdown_minutes=data.get("countdown_minutes"),
+                )
+                self._send_json({"ok": True, "shutdown": st})
+            else:
+                self._send_json({"ok": False, "error": "Timer unavailable"}, status=500)
+        elif path == "/api/timer/cancel":
+            if self.shutdown_mgr:
+                st = self.shutdown_mgr.cancel()
+                self._send_json({"ok": True, "shutdown": st})
+            else:
+                self._send_json({"ok": False, "error": "Timer unavailable"}, status=500)
+        elif path == "/api/updates/scan":
+            data = self._read_json()
+            if self.update_mgr:
+                res = self.update_mgr.scan_compare(
+                    data.get("source_path", ""),
+                    data.get("target_paths", []),
+                )
+                self._send_json(res)
+            else:
+                self._send_json({"ok": False, "error": "Update manager unavailable"}, status=500)
+        elif path == "/api/updates/ps5/apply":
+            data = self._read_json()
+            if self.update_mgr:
+                res = self.update_mgr.start_ps5_overwrite(
+                    data.get("item_id", ""),
+                    delete_old_first=bool(data.get("delete_old_first", False)),
+                )
+                self._send_json(res)
+            else:
+                self._send_json({"ok": False, "error": "Update manager unavailable"}, status=500)
+        elif path == "/api/updates/ps4/delete":
+            data = self._read_json()
+            if self.update_mgr:
+                res = self.update_mgr.delete_ps4_old_updates(data.get("item_id", ""))
+                self._send_json(res)
+            else:
+                self._send_json({"ok": False, "error": "Update manager unavailable"}, status=500)
+        elif path == "/api/updates/ps4/transfer":
+            data = self._read_json()
+            if self.update_mgr:
+                res = self.update_mgr.start_ps4_transfer(data.get("item_id", ""))
+                self._send_json(res)
+            else:
+                self._send_json({"ok": False, "error": "Update manager unavailable"}, status=500)
+        elif path == "/api/updates/cancel":
+            if self.update_mgr:
+                self._send_json(self.update_mgr.cancel_job())
+            else:
+                self._send_json({"ok": False, "error": "Update manager unavailable"}, status=500)
         else:
             self.send_error(404)
 
@@ -2191,11 +3561,27 @@ class ThreadedWebServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
     allow_reuse_address = True
 
 
-def start_web_ui(host: str, port: int, scanner, tracker, cfg, disk_monitor=None):
+def start_web_ui(
+    host: str,
+    port: int,
+    scanner,
+    tracker,
+    cfg,
+    disk_monitor=None,
+    shutdown_mgr=None,
+    update_mgr=None,
+):
     handler_cls = type(
         "BoundWebUIHandler",
         (WebUIHandler,),
-        {"scanner": scanner, "tracker": tracker, "cfg": cfg, "disk_monitor": disk_monitor},
+        {
+            "scanner": scanner,
+            "tracker": tracker,
+            "cfg": cfg,
+            "disk_monitor": disk_monitor,
+            "shutdown_mgr": shutdown_mgr,
+            "update_mgr": update_mgr,
+        },
     )
     server = ThreadedWebServer((host, port), handler_cls)
     thread = threading.Thread(target=server.serve_forever, daemon=True)

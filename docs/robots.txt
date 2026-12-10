@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rezahafezii.github.io/psx-auto-helper/sitemap.xml

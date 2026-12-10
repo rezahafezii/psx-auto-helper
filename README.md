@@ -5,6 +5,8 @@
   <p><em>Powered by RezaHafezi</em></p>
 
   <p>
+    <a href="https://rezahafezii.github.io/psx-auto-helper/"><strong>🌐 Official Website</strong></a> ·
+    <a href="https://rezahafezii.github.io/psx-auto-helper/fa/"><strong>وب‌سایت فارسی</strong></a> ·
     <a href="README.md"><strong>English</strong></a> ·
     <a href="README.fa.md"><strong>فارسی (Persian)</strong></a>
   </p>
